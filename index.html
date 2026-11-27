@@ -15,222 +15,123 @@
   --muted:#a1a1aa;
   --white:#f5f5f5
 }
-
 *{box-sizing:border-box}
-
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
+  margin:0;background:var(--bg);color:var(--white);
   font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
 }
-
 .page{width:min(1040px,calc(100% - 36px));margin:auto}
-
 header{
-  height:78px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #191919
+  height:78px;display:flex;align-items:center;
+  justify-content:space-between;border-bottom:1px solid #191919
 }
-
 .brand{font-size:14px;font-weight:800;letter-spacing:.24em}
-
 .status{
-  font-size:10px;
-  color:#a3a3a3;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  border:1px solid #303033;
-  padding:8px 11px;
-  border-radius:99px
+  font-size:10px;color:#a3a3a3;letter-spacing:.15em;
+  text-transform:uppercase;border:1px solid #303033;
+  padding:8px 11px;border-radius:99px
 }
-
 .hero{text-align:center;padding:76px 12px 48px}
-
-.eyebrow{
-  font-size:10px;
-  letter-spacing:.32em;
-  color:#888;
-  text-transform:uppercase
-}
-
+.eyebrow{font-size:10px;letter-spacing:.32em;color:#888;text-transform:uppercase}
 h1{
-  font-size:clamp(38px,7vw,70px);
-  line-height:.98;
-  letter-spacing:-.065em;
-  margin:20px 0 16px;
-  font-weight:850
+  font-size:clamp(38px,7vw,70px);line-height:.98;
+  letter-spacing:-.065em;margin:20px 0 16px;font-weight:850
 }
-
 .hero p{
-  max-width:570px;
-  margin:0 auto;
-  color:#a1a1aa;
-  line-height:1.75;
-  font-size:14px
+  max-width:570px;margin:0 auto;color:#a1a1aa;
+  line-height:1.75;font-size:14px
 }
-
 .rule{width:44px;height:2px;background:#eee;margin:28px auto 0}
-
 .section-head{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:16px;
-  margin:12px 0 18px
+  display:flex;align-items:end;justify-content:space-between;
+  gap:16px;margin:12px 0 18px
 }
-
 .section-head h2{font-size:19px;letter-spacing:-.03em;margin:0}
 .section-head span{font-size:11px;color:#777}
-
-.plans{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px
-}
-
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
 .plan{
-  --accent:#9ca3af;
-  --tint:#15171a;
-  position:relative;
-  text-align:left;
-  background:var(--panel);
-  border:1px solid #29292d;
-  border-radius:13px;
-  padding:20px;
-  min-height:160px;
-  color:white;
-  cursor:pointer;
+  --accent:#9ca3af;--tint:#15171a;
+  position:relative;text-align:left;background:var(--panel);
+  border:1px solid #29292d;border-radius:13px;padding:20px;
+  min-height:160px;color:white;cursor:pointer;
   transition:border-color .18s,transform .18s,background .18s
 }
-
 .plan:hover{transform:translateY(-2px);border-color:var(--accent)}
-
 .plan.selected{
   border:1.5px solid var(--accent);
   background:linear-gradient(0deg,var(--tint),#0d0d0f 70%)
 }
-
 .plan:last-child{grid-column:1/-1;min-height:142px}
-
 .plan-top{display:flex;align-items:center;justify-content:space-between}
-
 .plan-name{
-  font-size:11px;
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--accent);
-  font-weight:750
+  font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:750
 }
-
 .dot{
-  height:17px;
-  width:17px;
-  border:1px solid #555;
-  border-radius:50%;
-  display:grid;
-  place-items:center
+  height:17px;width:17px;border:1px solid #555;border-radius:50%;
+  display:grid;place-items:center
 }
-
 .selected .dot{border-color:var(--accent)}
-
 .selected .dot:after{
-  content:"";
-  height:7px;
-  width:7px;
-  border-radius:50%;
-  background:var(--accent)
+  content:"";height:7px;width:7px;border-radius:50%;background:var(--accent)
 }
-
 .duration{font-size:30px;font-weight:800;letter-spacing:-.05em;margin:15px 0 2px}
 .duration small{font-size:13px;color:#888;font-weight:500;letter-spacing:0}
 .price{font-size:17px;font-weight:700;margin-top:9px}
 .price-note{font-size:10px;color:#777;margin-top:4px}
-
 .p1{--accent:#a1a1aa;--tint:#171719}
 .p2{--accent:#38bdf8;--tint:#0b1b22}
 .p3{--accent:#a78bfa;--tint:#191326}
 .p4{--accent:#f5b942;--tint:#211a0d}
 .p5{--accent:#4ade80;--tint:#0c2014}
-
 .checkout{
-  margin:22px 0 0;
-  border:1px solid #29292d;
-  border-radius:14px;
-  padding:22px;
-  background:#0b0b0c;
-  display:none
+  margin:22px 0 0;border:1px solid #29292d;border-radius:14px;
+  padding:22px;background:#0b0b0c;display:none
 }
-
 .checkout.show{display:block}
-
 .checkout h3{margin:0 0 5px;font-size:18px}
-
 .checkout .muted{color:#888;font-size:12px;line-height:1.6}
-
 .summary{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 0;
-  border-top:1px solid #242427;
-  border-bottom:1px solid #242427;
-  margin:17px 0
+  display:flex;justify-content:space-between;align-items:center;
+  padding:15px 0;border-top:1px solid #242427;
+  border-bottom:1px solid #242427;margin:17px 0
 }
-
 .summary strong{font-size:20px}
-
+.email-label{
+  display:block;font-size:11px;color:#bbb;
+  letter-spacing:.1em;text-transform:uppercase;margin:18px 0 9px
+}
+.email-input{
+  width:100%;padding:15px 14px;border:1px solid #343438;
+  border-radius:8px;background:#111;color:#fff;
+  font-size:14px;outline:none
+}
+.email-input:focus{border-color:#aaa}
+.email-input::placeholder{color:#666}
+.email-help{font-size:11px;color:#777;margin-top:8px}
 .paybutton{
-  width:100%;
-  border:1px solid #eee;
-  background:#f5f5f5;
-  color:#080808;
-  padding:15px 18px;
-  border-radius:8px;
-  font-weight:800;
-  font-size:12px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  cursor:pointer
+  width:100%;border:1px solid #eee;background:#f5f5f5;
+  color:#080808;padding:15px 18px;border-radius:8px;
+  font-weight:800;font-size:12px;letter-spacing:.1em;
+  text-transform:uppercase;cursor:pointer;margin-top:18px
 }
-
 .paybutton:hover{background:#d9d9d9}
-
-.paybutton:disabled{
-  opacity:.55;
-  cursor:not-allowed
-}
-
+.paybutton:disabled{opacity:.55;cursor:not-allowed}
 .notice{
-  display:none;
-  margin-top:16px;
-  padding:16px;
-  border:1px solid #343434;
-  border-radius:9px;
-  background:#111
+  display:none;margin-top:16px;padding:16px;
+  border:1px solid #343434;border-radius:9px;background:#111
 }
-
 .notice.show{display:block}
-
 .notice strong{font-size:12px}
-
-.notice p{
-  color:#aaa;
-  font-size:12px;
-  line-height:1.6;
-  margin:7px 0 0
+.notice p{color:#aaa;font-size:12px;line-height:1.6;margin:7px 0 0}
+.order-id{
+  overflow-wrap:anywhere;color:#eee!important;
+  padding:10px;background:#191919;border-radius:6px
 }
-
 footer{
-  text-align:center;
-  padding:42px 0 28px;
-  color:#555;
-  font-size:10px;
-  letter-spacing:.08em
+  text-align:center;padding:42px 0 28px;
+  color:#555;font-size:10px;letter-spacing:.08em
 }
-
 @media(max-width:560px){
   .hero{padding:58px 4px 38px}
   .plans{grid-template-columns:1fr}
@@ -242,7 +143,6 @@ footer{
 </head>
 
 <body>
-
 <div class="page">
 
 <header>
@@ -251,22 +151,17 @@ footer{
 </header>
 
 <main>
-
 <section class="hero">
   <div class="eyebrow">Private access · Your choice · Your experience</div>
-
   <h1>UNLOCK THE<br>FULL EXPERIENCE.</h1>
-
   <p>
     Step into Dark Corner. Choose the access duration that suits you,
     review your order, and follow the checkout steps to get started.
   </p>
-
   <div class="rule"></div>
 </section>
 
 <section aria-labelledby="plans-title">
-
 <div class="section-head">
   <h2 id="plans-title">Choose your access</h2>
   <span>All prices displayed in USD</span>
@@ -275,50 +170,35 @@ footer{
 <div class="plans" id="plans">
 
 <button class="plan p1" data-days="1" data-price="2.99" aria-pressed="false">
-  <div class="plan-top">
-    <span class="plan-name">Starter access</span>
-    <span class="dot"></span>
-  </div>
+  <div class="plan-top"><span class="plan-name">Starter access</span><span class="dot"></span></div>
   <div class="duration">1 <small>day</small></div>
   <div class="price">$2.99</div>
   <div class="price-note">A quick pass to get started</div>
 </button>
 
 <button class="plan p2" data-days="3" data-price="5.99" aria-pressed="false">
-  <div class="plan-top">
-    <span class="plan-name">Short access</span>
-    <span class="dot"></span>
-  </div>
+  <div class="plan-top"><span class="plan-name">Short access</span><span class="dot"></span></div>
   <div class="duration">3 <small>days</small></div>
   <div class="price">$5.99</div>
   <div class="price-note">A little more time inside</div>
 </button>
 
 <button class="plan p3" data-days="7" data-price="13.99" aria-pressed="false">
-  <div class="plan-top">
-    <span class="plan-name">Weekly access</span>
-    <span class="dot"></span>
-  </div>
+  <div class="plan-top"><span class="plan-name">Weekly access</span><span class="dot"></span></div>
   <div class="duration">7 <small>days</small></div>
   <div class="price">$13.99</div>
   <div class="price-note">One full week of access</div>
 </button>
 
 <button class="plan p4" data-days="15" data-price="24.99" aria-pressed="false">
-  <div class="plan-top">
-    <span class="plan-name">Extended access</span>
-    <span class="dot"></span>
-  </div>
+  <div class="plan-top"><span class="plan-name">Extended access</span><span class="dot"></span></div>
   <div class="duration">15 <small>days</small></div>
   <div class="price">$24.99</div>
   <div class="price-note">More time, fewer renewals</div>
 </button>
 
 <button class="plan p5" data-days="31" data-price="44.99" aria-pressed="false">
-  <div class="plan-top">
-    <span class="plan-name">Full month access</span>
-    <span class="dot"></span>
-  </div>
+  <div class="plan-top"><span class="plan-name">Full month access</span><span class="dot"></span></div>
   <div class="duration">31 <small>days</small></div>
   <div class="price">$44.99</div>
   <div class="price-note">The longest access option</div>
@@ -328,21 +208,28 @@ footer{
 </section>
 
 <section class="checkout" id="checkout" aria-live="polite">
-
 <h3>Your order</h3>
-
-<div class="muted">
-  Review your selected subscription before continuing.
-</div>
+<div class="muted">Review your selected subscription before continuing.</div>
 
 <div class="summary">
   <div>
     <div id="summary-plan">1 day access</div>
     <div class="muted">Dark Corner subscription</div>
   </div>
-
   <strong id="summary-price">$2.99</strong>
 </div>
+
+<label class="email-label" for="customer-email">Email address for your license key</label>
+<input
+  class="email-input"
+  id="customer-email"
+  type="email"
+  placeholder="example@gmail.com"
+  autocomplete="email"
+  maxlength="254"
+  required
+>
+<div class="email-help">Your license key will be sent to this email after your payment is verified.</div>
 
 <button class="paybutton" id="continue">PAY NOW</button>
 
@@ -350,18 +237,14 @@ footer{
   <strong>ORDER CREATED SUCCESSFULLY</strong>
   <p>Your subscription order has been recorded.</p>
   <p>Order reference:</p>
-  <p id="order-reference"></p>
+  <p class="order-id" id="order-reference"></p>
   <p>Plan: <span id="notice-plan"></span> days</p>
   <p>Price: <span id="notice-price"></span> USD</p>
   <p>Status: AWAITING PAYMENT</p>
-  <p>
-    Payment instructions will be available soon.
-    Please keep your order reference for future verification.
-  </p>
+  <p>Email for license delivery: <span id="notice-email"></span></p>
+  <p>Your order is pending. Your license will only be issued after payment has been verified by DARK CORNER.</p>
 </div>
-
 </section>
-
 </main>
 
 <footer>
@@ -371,33 +254,32 @@ footer{
 </div>
 
 <script>
-
 const SUPABASE_URL = "https://ezddkiwmbpuonbqenyzh.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_QHfU3BlQrUaGHpW6932v6g_35PHcZ6j";
 
 const cards = [...document.querySelectorAll(".plan")];
-
 const checkout = document.getElementById("checkout");
 const notice = document.getElementById("test-notice");
 const continueButton = document.getElementById("continue");
+const emailInput = document.getElementById("customer-email");
 
 let selected = null;
 
+function validEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) &&
+    email.length <= 254;
+}
+
 cards.forEach(card => {
-
   card.addEventListener("click", () => {
-
     selected = card;
 
     cards.forEach(c => {
-
       const active = c === card;
-
       c.classList.toggle("selected", active);
       c.setAttribute("aria-pressed", String(active));
-
     });
 
     document.getElementById("summary-plan").textContent =
@@ -407,25 +289,24 @@ cards.forEach(card => {
       `$${Number(card.dataset.price).toFixed(2)}`;
 
     checkout.classList.add("show");
-
     notice.classList.remove("show");
-
     continueButton.disabled = false;
     continueButton.textContent = "PAY NOW";
 
-    checkout.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
-    });
-
+    checkout.scrollIntoView({behavior:"smooth",block:"nearest"});
   });
-
 });
 
-
 continueButton.addEventListener("click", async () => {
-
   if (!selected) return;
+
+  const customerEmail = emailInput.value.trim().toLowerCase();
+
+  if (!validEmail(customerEmail)) {
+    alert("Please enter a valid email address, such as example@gmail.com.");
+    emailInput.focus();
+    return;
+  }
 
   if (!SUPABASE_PUBLISHABLE_KEY) {
     alert("Supabase publishable key is missing.");
@@ -434,24 +315,21 @@ continueButton.addEventListener("click", async () => {
 
   continueButton.disabled = true;
   continueButton.textContent = "CREATING ORDER...";
-
   notice.classList.remove("show");
 
   try {
-
     const response = await fetch(
       `${SUPABASE_URL}/functions/v1/create-order`,
       {
         method:"POST",
-
         headers:{
           "Content-Type":"application/json",
           "apikey":SUPABASE_PUBLISHABLE_KEY,
           "Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`
         },
-
         body:JSON.stringify({
-          plan_days:Number(selected.dataset.days)
+          plan_days:Number(selected.dataset.days),
+          customer_email:customerEmail
         })
       }
     );
@@ -476,31 +354,22 @@ continueButton.addEventListener("click", async () => {
     document.getElementById("notice-price").textContent =
       Number(result.order.price_usd).toFixed(2);
 
-    notice.classList.add("show");
+    document.getElementById("notice-email").textContent =
+      result.order.customer_email;
 
+    notice.classList.add("show");
     continueButton.textContent = "ORDER CREATED";
 
-    notice.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
-    });
+    notice.scrollIntoView({behavior:"smooth",block:"nearest"});
 
   } catch (error) {
-
     alert(error.message);
-
     continueButton.disabled = false;
     continueButton.textContent = "TRY AGAIN";
-
   }
-
 });
 
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
-
 </body>
 </html>
