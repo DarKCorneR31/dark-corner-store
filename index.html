@@ -117,13 +117,13 @@ h1{
 
 .plans{
   display:grid;
-  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   grid-auto-rows:1fr;
   gap:16px;
 }
 
 .plan{
-  grid-column:span 2;
+  grid-column:span 1;
   --accent:#a1a1aa;
   --tint:#171719;
 
@@ -141,14 +141,6 @@ h1{
   color:white;
   cursor:pointer;
   transition:border-color .18s,background .18s,box-shadow .18s;
-}
-
-.plan:nth-child(4){
-  grid-column:2 / span 2;
-}
-
-.plan:nth-child(5){
-  grid-column:4 / span 2;
 }
 
 .plan:hover{
@@ -609,23 +601,6 @@ footer{
   display:none!important;
 }
 
-/* TABLET */
-
-@media(max-width:760px){
-  .plans{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-
-  .plan,
-  .plan:nth-child(4){
-    grid-column:span 2;
-  }
-
-  .plan:nth-child(5){
-    grid-column:2 / span 2;
-  }
-}
-
 /* MOBILE */
 
 @media(max-width:560px){
@@ -638,9 +613,7 @@ footer{
     gap:12px;
   }
 
-  .plan,
-  .plan:nth-child(4),
-  .plan:nth-child(5){
+  .plan{
     grid-column:span 1;
   }
 
@@ -706,128 +679,41 @@ footer{
 
 <div class="plans" id="plans">
 
-  <!-- 1 DAY -->
-
-  <button type="button"
-    class="plan p1"
-    data-days="1"
-    data-price="200"
-    data-label="1 day"
-    data-qr="200.png"
-    aria-pressed="false">
-
+  <button type="button" class="plan p1" data-days="1" data-price="100" data-label="1 day" data-qr="100.png" aria-pressed="false">
     <div class="badge-slot"></div>
-
-    <div class="plan-top">
-      <span class="plan-name">Starter access</span>
-      <span class="dot"></span>
-    </div>
-
+    <div class="plan-top"><span class="plan-name">Starter access</span><span class="dot"></span></div>
     <div class="duration">1 <small>day</small></div>
-    <div class="price">₱200</div>
+    <div class="price">₱100</div>
     <div class="price-note">A quick pass to get started</div>
     <div class="savings">REGULAR PRICE</div>
-
   </button>
 
-  <!-- 3 DAYS -->
-
-  <button type="button"
-    class="plan p2"
-    data-days="3"
-    data-price="500"
-    data-label="3 days"
-    data-qr="500.png"
-    aria-pressed="false">
-
+  <button type="button" class="plan p2" data-days="3" data-price="200" data-label="3 days" data-qr="200.png" aria-pressed="false">
     <div class="badge-slot"></div>
-
-    <div class="plan-top">
-      <span class="plan-name">Short access</span>
-      <span class="dot"></span>
-    </div>
-
+    <div class="plan-top"><span class="plan-name">Short access</span><span class="dot"></span></div>
     <div class="duration">3 <small>days</small></div>
+    <div class="price">₱200</div>
+    <div class="price-note">Regular ₱300 · Save ₱100</div>
+    <div class="savings">SAVE 33.3%</div>
+  </button>
+
+  <button type="button" class="plan p3 best-plan" data-days="10" data-price="500" data-label="10 days" data-qr="500.png" aria-pressed="false">
+    <div class="badge-slot"><div class="popular-badge">★ MOST POPULAR</div></div>
+    <div class="plan-top"><span class="plan-name">Extended access</span><span class="dot"></span></div>
+    <div class="duration">10 <small>days</small></div>
     <div class="price">₱500</div>
-    <div class="price-note">Regular ₱600 · Save ₱100</div>
-    <div class="savings">SAVE 16.7%</div>
-
+    <div class="price-note">Regular ₱1,000 · Save ₱500</div>
+    <div class="savings">SAVE 50%</div>
   </button>
 
-  <!-- 7 DAYS -->
-
-  <button type="button"
-    class="plan p3 best-plan"
-    data-days="7"
-    data-price="1000"
-    data-label="7 days"
-    data-qr="1000.png"
-    aria-pressed="false">
-
-    <div class="badge-slot">
-      <div class="popular-badge">★ MOST POPULAR</div>
-    </div>
-
-    <div class="plan-top">
-      <span class="plan-name">Weekly access</span>
-      <span class="dot"></span>
-    </div>
-
-    <div class="duration">7 <small>days</small></div>
-    <div class="price">₱1,000</div>
-    <div class="price-note">Regular ₱1,400 · Save ₱400</div>
-    <div class="savings">SAVE 28.6%</div>
-
-  </button>
-
-  <!-- 1 MONTH -->
-
-  <button type="button"
-    class="plan p4"
-    data-days="30"
-    data-price="2500"
-    data-label="1 month"
-    data-qr="2500.png"
-    aria-pressed="false">
-
+  <button type="button" class="plan p4" data-days="30" data-price="1000" data-label="1 month" data-qr="1000.png" aria-pressed="false">
     <div class="badge-slot"></div>
-
-    <div class="plan-top">
-      <span class="plan-name">Monthly access</span>
-      <span class="dot"></span>
-    </div>
-
+    <div class="plan-top"><span class="plan-name">Monthly access</span><span class="dot"></span></div>
     <div class="duration">1 <small>month</small></div>
-    <div class="price">₱2,500</div>
-    <div class="price-note">Regular ₱6,000 · Save ₱3,500</div>
-    <div class="savings">SAVE 58.3%</div>
-
+    <div class="price">₱1,000</div>
+    <div class="price-note">Regular ₱3,000 · Save ₱2,000</div>
+    <div class="savings">SAVE 66.7%</div>
   </button>
-
-  <!-- 3 MONTHS -->
-
-  <button type="button"
-    class="plan p5"
-    data-days="90"
-    data-price="5000"
-    data-label="3 months"
-    data-qr="5000.png"
-    aria-pressed="false">
-
-    <div class="badge-slot"></div>
-
-    <div class="plan-top">
-      <span class="plan-name">Premium access</span>
-      <span class="dot"></span>
-    </div>
-
-    <div class="duration">3 <small>months</small></div>
-    <div class="price">₱5,000</div>
-    <div class="price-note">Regular ₱18,000 · Save ₱13,000</div>
-    <div class="savings">SAVE 72.2%</div>
-
-  </button>
-
 </div>
 </section>
 
@@ -1400,7 +1286,8 @@ function showPayment(){
     card.disabled = true;
 
     const active =
-      Number(card.dataset.days) === activeOrder.days;
+      Number(card.dataset.days) === activeOrder.days &&
+      Number(card.dataset.price) === activeOrder.amount;
 
     card.classList.toggle("selected",active);
     card.setAttribute("aria-pressed",String(active));
@@ -1603,7 +1490,8 @@ function showSuccess(){
     card.disabled = true;
 
     const active =
-      Number(card.dataset.days) === activeOrder.days;
+      Number(card.dataset.days) === activeOrder.days &&
+      Number(card.dataset.price) === activeOrder.amount;
 
     card.classList.toggle("selected",active);
     card.setAttribute("aria-pressed",String(active));
@@ -1646,12 +1534,18 @@ function showSuccess(){
 const HISTORY_KEY = "darkcorner_order_history";
 function historyOrders(){try{return JSON.parse(sessionStorage.getItem(HISTORY_KEY)||"[]").filter(o=>o.id&&o.token);}catch{return [];}}
 function archiveOrder(){if(!activeOrder)return;try{const list=historyOrders().filter(o=>o.id!==activeOrder.id);list.unshift(activeOrder);sessionStorage.setItem(HISTORY_KEY,JSON.stringify(list));}catch{throw new Error("Unable to save previous order. Keep your order ID and contact support.");}}
-function renderHistory(){const panel=$("order-history");panel.replaceChildren();const list=historyOrders();if(!list.length)return;const title=document.createElement("p");title.textContent="Previous orders in this browser tab";panel.append(title);for(const o of list){const b=document.createElement("button");b.type="button";b.textContent=`${o.label} · ${peso(o.amount)} · ${o.id}`;b.disabled=!!activeOrder||busy;b.onclick=()=>{activeOrder=o;saveOrder();refreshStatus();};panel.append(b);}}
+function renderHistory(){const panel=$("order-history");panel.replaceChildren();const list=historyOrders();if(!list.length)return;const title=document.createElement("p");title.textContent="Previous orders in this browser tab";panel.append(title);for(const o of list){const b=document.createElement("button");b.type="button";b.textContent=`${o.label} · ${peso(o.amount)} · ${o.id}`;b.disabled=!!activeOrder||busy;b.onclick=()=>{const plan=savedPlan(o);if(!plan){$("order-feedback").textContent="Saved order details are invalid. Contact support if you paid.";return;}activeOrder={...o,...plan};saveOrder();refreshStatus();};panel.append(b);}}
 function resetCheckout(){archiveOrder();activeOrder=null;sessionStorage.removeItem("darkcorner_active_order");selected=null;qrReady=false;$("payment-qr").onload=null;$("payment-qr").onerror=null;$("payment-qr").removeAttribute("src");paymentSection.classList.remove("show");successPanel.classList.remove("show");checkoutForm.hidden=false;cards.forEach(c=>{c.disabled=false;c.classList.remove("selected");c.setAttribute("aria-pressed","false");});emailInput.disabled=false;payButton.disabled=false;payButton.textContent="PAY NOW";referenceInput.value="";referenceInput.disabled=false;$("payment-method").disabled=false;submitButton.textContent="SUBMIT PAYMENT";$("summary-plan").textContent="Select a subscription";$("summary-price").textContent="—";$("order-feedback").textContent="Select your preferred subscription.";clearError("payment-error");clearError("checkout-error");renderActions();cards[0].scrollIntoView({behavior:"smooth",block:"center"});}
 function renderActions(){const panel=$("order-actions");panel.replaceChildren();panel.hidden=!activeOrder;panel.style.display=activeOrder?"flex":"none";function add(label,fn,cls=""){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=cls;b.disabled=busy;b.onclick=fn;panel.append(b);}if(activeOrder){add("Check Payment Status",refreshStatus);if(activeOrder.status==="awaiting_payment"){add("Change Plan",cancelOrder);add("Cancel Order",cancelOrder,"cancel");}else if(["awaiting_verification","paid","rejected","expired","cancelled","missing"].includes(activeOrder.status)){add("Create Another Order",()=>{if(busy)return;if(!confirm("Start another order? Do not pay twice for the same purchase. Your previous order will remain in this tab's history."))return;try{resetCheckout();}catch(e){$("order-feedback").textContent=e.message;}});}}renderHistory();}
 async function refreshStatus(){if(busy||!activeOrder)return;busy=true;cards.forEach(c=>c.disabled=true);submitButton.disabled=true;renderActions();$("order-feedback").textContent="Checking order status…";try{const r=await callFunction("order-status",{order_id:activeOrder.id,access_token:activeOrder.token});if(r.order.id!==activeOrder.id||Number(r.order.amount_php)!==activeOrder.amount||Number(r.order.plan_days)!==activeOrder.days)throw new Error("Order details changed. Contact support before paying.");activeOrder.status=r.payment_status;activeOrder.message=r.message;activeOrder.reference=r.order.payment_reference;activeOrder.expiresAt=r.order.expires_at;activeOrder.submitted=!!r.order.payment_submitted_at;saveOrder();if(r.can_submit_payment===true&&r.payment_status==="awaiting_payment"){referenceInput.disabled=false;$("payment-method").disabled=false;submitButton.textContent="SUBMIT PAYMENT";showPayment();}else{if(activeOrder.status==="awaiting_payment")activeOrder.status="unknown";showSuccess();}$("order-feedback").textContent=r.message+(activeOrder.status==="awaiting_payment"&&activeOrder.emailMessage?"\n"+activeOrder.emailMessage:"");}catch(e){activeOrder.status=e.code==="ORDER_NOT_FOUND"?"missing":"unknown";activeOrder.message=e.message;showSuccess();$("order-feedback").textContent=e.message+" If you paid, contact support before paying again.";}finally{busy=false;if(activeOrder.status==="awaiting_payment"&&qrReady)submitButton.disabled=false;renderActions();}}
 async function cancelOrder(){if(busy||!activeOrder||activeOrder.status!=="awaiting_payment")return;if(!confirm("Cancel this order and choose another plan? Confirm ONLY if you have NOT paid. An emailed QR cannot be invalidated."))return;busy=true;submitButton.disabled=true;renderActions();try{const r=await callFunction("cancel-order",{order_id:activeOrder.id,access_token:activeOrder.token,confirm_cancel:true});if(r.order_id!==activeOrder.id||!["cancelled","expired"].includes(r.payment_status))throw new Error("Cancellation could not be confirmed.");activeOrder.status=r.payment_status;saveOrder();resetCheckout();}catch(e){$("order-feedback").textContent=e.message;}finally{busy=false;renderActions();if(activeOrder)refreshStatus();}}
-function restoreOrder(){try{const order=JSON.parse(sessionStorage.getItem("darkcorner_active_order")||"null");if(!order){renderActions();return;}const matchingPlan=cards.find(c=>Number(c.dataset.days)===order.days&&Number(c.dataset.price)===order.amount);if(!order.id||!order.token||!matchingPlan){$("order-feedback").textContent="Saved order details are invalid. Contact support if you paid.";checkout.classList.add("show");return;}activeOrder=order;activeOrder.qr=matchingPlan.dataset.qr;activeOrder.label=matchingPlan.dataset.label;activeOrder.status="unknown";checkout.classList.add("show");checkoutForm.hidden=true;refreshStatus();}catch(e){console.warn("Unable to restore order.");}}
+function savedPlan(order){
+  const allowed = {1:[100,200],3:[200,500],7:[1000],10:[500],30:[1000,2500],90:[5000]};
+  const labels = {1:"1 day",3:"3 days",7:"7 days",10:"10 days",30:"1 month",90:"3 months"};
+  if(!order || !Object.hasOwn(allowed,order.days) || !allowed[order.days].includes(order.amount)) return null;
+  return {qr:`${order.amount}.png`,label:labels[order.days]};
+}
+function restoreOrder(){try{const order=JSON.parse(sessionStorage.getItem("darkcorner_active_order")||"null");if(!order){renderActions();return;}const matchingPlan=savedPlan(order);if(!order.id||!order.token||!matchingPlan){$("order-feedback").textContent="Saved order details are invalid. Contact support if you paid.";checkout.classList.add("show");return;}activeOrder=order;activeOrder.qr=matchingPlan.qr;activeOrder.label=matchingPlan.label;activeOrder.status="unknown";checkout.classList.add("show");checkoutForm.hidden=true;refreshStatus();}catch(e){console.warn("Unable to restore order.");}}
 
 $("year").textContent =
   new Date().getFullYear();
