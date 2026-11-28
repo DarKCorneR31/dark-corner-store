@@ -1,0 +1,3568 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARK CORNER | Admin Control Center</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#090a0c;
+  --panel:#111318;
+  --panel2:#171a20;
+  --line:#292d35;
+  --muted:#9298a3;
+  --text:#f0f1f3;
+  --silver:#c8cbd1;
+  --green:#67c58b;
+  --yellow:#d6b46e;
+  --danger:#e16b75;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:14px/1.5 Inter,Segoe UI,Arial,sans-serif;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed!important}
+.hidden{display:none!important}
+
+#loginScreen{
+  min-height:100vh;
+  display:grid;
+  place-items:center;
+  padding:22px;
+  background:radial-gradient(
+    ellipse at 50% -20%,
+    #292d35 0,
+    transparent 55%
+  ),var(--bg);
+}
+
+.login-box{
+  width:min(100%,420px);
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:0 25px 80px #0008;
+}
+
+.brand{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.logo{
+  width:54px;
+  height:54px;
+  margin:auto auto 14px;
+  border:1px solid #626873;
+  background:#191c22;
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  font-weight:800;
+  color:#d5d8de;
+  border-radius:12px;
+}
+
+.brand h1{
+  font-size:23px;
+  letter-spacing:3px;
+  margin:0;
+}
+
+.brand p{
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin:5px 0;
+}
+
+h2{
+  font-size:19px;
+  margin:0 0 5px;
+}
+
+.sub{
+  color:var(--muted);
+  font-size:13px;
+  margin:0 0 20px;
+}
+
+label{
+  display:block;
+  color:#c4c7ce;
+  font-size:12px;
+  margin:14px 0 6px;
+}
+
+input,select{
+  width:100%;
+  background:#0c0e12;
+  border:1px solid #343943;
+  border-radius:8px;
+  padding:12px;
+  color:var(--text);
+  outline:none;
+}
+
+input:focus,select:focus{
+  border-color:#858b96;
+}
+
+input.invalid{
+  border-color:var(--danger);
+}
+
+/* BUTTONS */
+
+.btn{
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:10px 14px;
+  background:#20242b;
+  color:var(--text);
+  font-weight:650;
+}
+
+.btn:not(:disabled):hover{
+  filter:brightness(1.15);
+}
+
+.btn:disabled{
+  opacity:.5;
+  cursor:not-allowed!important;
+  filter:none;
+}
+
+.btn-primary{
+  background:#d1d3d8;
+  color:#111318;
+  border-color:#d1d3d8;
+}
+
+.btn-danger{
+  background:#35191e;
+  color:#ffb8be;
+  border-color:#69313a;
+}
+
+.btn-success{
+  background:#162b20;
+  color:#b8f2ca;
+  border-color:#2d6141;
+}
+
+.btn-small{
+  padding:7px 10px;
+  font-size:12px;
+}
+
+.full{
+  width:100%;
+  margin-top:18px;
+}
+
+.notice{
+  padding:11px 13px;
+  border-radius:8px;
+  margin:14px 0;
+  font-size:13px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.error{
+  background:#35191e;
+  border:1px solid #69313a;
+  color:#ffc0c5;
+}
+
+.success{
+  background:#162b20;
+  border:1px solid #2d6141;
+  color:#b8f2ca;
+}
+
+.warning{
+  background:#302a1a;
+  border:1px solid #68552b;
+  color:#e5c57d;
+}
+
+#app{min-height:100vh}
+
+/* SIDEBAR */
+
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:235px;
+  background:#0d0f13;
+  border-right:1px solid var(--line);
+  padding:23px 15px;
+  display:flex;
+  flex-direction:column;
+  z-index:5;
+}
+
+.side-brand{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 7px 24px;
+  border-bottom:1px solid var(--line);
+}
+
+.side-mark{
+  width:37px;
+  height:37px;
+  background:#20242b;
+  border:1px solid #454b55;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+  color:#d9dce1;
+}
+
+.side-brand strong{
+  display:block;
+  letter-spacing:1.5px;
+  font-size:13px;
+}
+
+.side-brand small{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:1.5px;
+}
+
+.nav-label{
+  font-size:10px;
+  color:#666d78;
+  letter-spacing:1.5px;
+  padding:24px 9px 8px;
+}
+
+.nav-btn{
+  width:100%;
+  text-align:left;
+  padding:11px 12px;
+  margin:3px 0;
+  border:1px solid transparent;
+  background:transparent;
+  color:#aeb3bc;
+  border-radius:8px;
+  font-weight:600;
+}
+
+.nav-btn.active{
+  background:#20242b;
+  border-color:#363c46;
+  color:#f2f3f5;
+}
+
+.nav-btn:hover{
+  background:#191c22;
+}
+
+.sidebar-bottom{
+  margin-top:auto;
+  border-top:1px solid var(--line);
+  padding-top:15px;
+}
+
+.user-email{
+  font-size:11px;
+  color:var(--muted);
+  overflow-wrap:anywhere;
+  padding:5px 7px 12px;
+}
+
+/* MAIN CONTENT */
+
+.main{
+  margin-left:235px;
+  padding:28px 32px;
+  max-width:1800px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin-bottom:27px;
+}
+
+.eyebrow{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.page-title{
+  font-size:25px;
+  font-weight:750;
+  margin:3px 0;
+}
+
+.top-actions{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+/* STATISTICS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:13px;
+  margin-bottom:24px;
+}
+
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:17px;
+}
+
+.stat-label{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.7px;
+}
+
+.stat-value{
+  font-size:27px;
+  font-weight:750;
+  margin-top:5px;
+}
+
+.stat-note{
+  font-size:11px;
+  color:#777e89;
+  margin-top:3px;
+}
+
+.section-heading{
+  font-size:13px;
+  font-weight:700;
+  color:var(--silver);
+  margin:20px 0 12px;
+  letter-spacing:1px;
+}
+
+/* PANELS */
+
+.panel{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:11px;
+  padding:19px;
+  margin-bottom:18px;
+}
+
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:15px;
+}
+
+.panel-head h3{
+  font-size:15px;
+  margin:0;
+}
+
+.panel-head p{
+  font-size:11px;
+  color:var(--muted);
+  margin:3px 0 0;
+}
+
+.toolbar{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+}
+
+.toolbar input{
+  flex:1;
+  min-width:180px;
+}
+
+.toolbar select{
+  width:auto;
+  min-width:145px;
+}
+
+/* TABLES */
+
+.table-wrap{
+  overflow-x:auto;
+}
+
+table{
+  border-collapse:collapse;
+  width:100%;
+  min-width:760px;
+}
+
+.orders-table{
+  min-width:1250px;
+}
+
+th{
+  text-align:left;
+  font-size:10px;
+  color:#858c97;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:11px 10px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+
+td{
+  padding:12px 10px;
+  border-bottom:1px solid #242830;
+  font-size:12px;
+  vertical-align:middle;
+}
+
+tbody tr:hover{
+  background:#171a20;
+}
+
+.mono{
+  font-family:Consolas,monospace;
+  letter-spacing:.3px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.badge{
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+  white-space:nowrap;
+}
+
+.active-b{
+  background:#163522;
+  color:#8be0a7;
+}
+
+.unused-b{
+  background:#252d39;
+  color:#b9c9df;
+}
+
+.expired-b{
+  background:#302a1a;
+  color:#e5c57d;
+}
+
+.revoked-b{
+  background:#391c23;
+  color:#ffabb4;
+}
+
+.neutral-b{
+  background:#252830;
+  color:#c1c5ce;
+}
+
+.email-info{
+  font-size:10px;
+  color:var(--muted);
+  margin-top:5px;
+  max-width:200px;
+}
+
+.action-group{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  min-width:145px;
+}
+
+.empty{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+}
+
+/* LICENSE GENERATOR */
+
+.keybox{
+  background:#171a20;
+  border:1px dashed #656c77;
+  padding:15px;
+  border-radius:9px;
+  margin-top:15px;
+}
+
+.keyvalue{
+  font:700 17px Consolas,monospace;
+  overflow-wrap:anywhere;
+  margin:8px 0 12px;
+}
+
+.generator-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  align-items:end;
+}
+
+.generator-row .btn{
+  height:43px;
+}
+
+.footer-note{
+  font-size:11px;
+  color:#737a85;
+  margin-top:12px;
+}
+
+.loading{
+  color:var(--muted);
+  padding:22px;
+  text-align:center;
+}
+
+/* CONFIRMATION DIALOG */
+
+dialog{
+  width:min(460px,calc(100% - 30px));
+  background:var(--panel);
+  color:var(--text);
+  border:1px solid #454b55;
+  border-radius:14px;
+  padding:24px;
+  box-shadow:0 25px 80px #0009;
+}
+
+dialog::backdrop{
+  background:#000b;
+  backdrop-filter:blur(3px);
+}
+
+.dialog-details{
+  background:#0c0e12;
+  border:1px solid var(--line);
+  padding:15px;
+  border-radius:8px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font-size:12px;
+  line-height:1.9;
+  margin:18px 0;
+}
+
+.dialog-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:8px;
+  margin-top:20px;
+}
+
+.confirm-check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:12px;
+  color:var(--silver);
+}
+
+.confirm-check input{
+  width:17px;
+  height:17px;
+  flex-shrink:0;
+  accent-color:#c8cbd1;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width:1100px){
+  .stats{
+    grid-template-columns:repeat(3,1fr);
+  }
+}
+
+@media(max-width:760px){
+
+  .sidebar{
+    position:static;
+    width:auto;
+    height:auto;
+    padding:12px;
+    display:block;
+  }
+
+  .side-brand{
+    padding-bottom:12px;
+  }
+
+  .nav-label{
+    display:none;
+  }
+
+  .sidebar-bottom{
+    margin-top:12px;
+  }
+
+  .nav-row{
+    display:flex;
+    overflow:auto;
+    gap:5px;
+    padding-top:10px;
+  }
+
+  .nav-btn{
+    width:auto;
+    white-space:nowrap;
+    margin:0;
+  }
+
+  .main{
+    margin:0;
+    padding:20px 14px;
+  }
+
+  .stats{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .topbar{
+    align-items:flex-start;
+  }
+
+  .page-title{
+    font-size:21px;
+  }
+}
+
+@media(max-width:420px){
+
+  .stats{
+    grid-template-columns:1fr 1fr;
+  }
+
+  .stat-value{
+    font-size:23px;
+  }
+
+  .generator-row{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+
+<section id="loginScreen">
+
+  <div class="login-box">
+
+    <div class="brand">
+      <div class="logo">DC</div>
+      <h1>DARK CORNER</h1>
+      <p>ADMIN CONTROL CENTER</p>
+    </div>
+
+    <h2>Administrator login</h2>
+
+    <p class="sub">
+      Sign in with your authorized administrator account.
+    </p>
+
+    <form id="loginForm" novalidate>
+
+      <label for="email">Email address</label>
+
+      <input
+        id="email"
+        type="text"
+        inputmode="email"
+        autocomplete="username"
+        required
+        placeholder="Admin email"
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        id="password"
+        type="password"
+        autocomplete="current-password"
+        required
+        placeholder="Password"
+      >
+
+      <button
+        type="submit"
+        class="btn btn-primary full"
+        id="loginBtn">
+
+        SIGN IN
+
+      </button>
+
+    </form>
+
+    <div
+      id="loginMessage"
+      class="notice hidden"
+      role="alert">
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ADMIN APPLICATION -->
+
+<div id="app" class="hidden">
+
+  <aside class="sidebar">
+
+    <div class="side-brand">
+
+      <div class="side-mark">DC</div>
+
+      <div>
+        <strong>DARK CORNER</strong>
+        <small>ADMIN CONTROL CENTER</small>
+      </div>
+
+    </div>
+
+    <div class="nav-label">WORKSPACE</div>
+
+    <div class="nav-row">
+
+      <button
+        class="nav-btn active"
+        data-page="overview">
+        ◈ &nbsp; Overview
+      </button>
+
+      <button
+        class="nav-btn"
+        data-page="orders">
+        ▣ &nbsp; Payments & Orders
+      </button>
+
+      <button
+        class="nav-btn"
+        data-page="licenses">
+        ▤ &nbsp; Licenses
+      </button>
+
+      <button
+        class="nav-btn"
+        data-page="generator">
+        ＋ &nbsp; Generate Key
+      </button>
+
+    </div>
+
+    <div class="sidebar-bottom">
+
+      <div class="user-email" id="signedInAs"></div>
+
+      <button
+        class="btn"
+        id="logoutBtn"
+        style="width:100%">
+        Sign out
+      </button>
+
+    </div>
+
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div>
+
+        <div class="eyebrow">
+          DARK CORNER / ADMIN
+        </div>
+
+        <div class="page-title" id="pageTitle">
+          Overview
+        </div>
+
+      </div>
+
+      <div class="top-actions">
+
+        <button class="btn" id="refreshBtn">
+          ↻ Refresh
+        </button>
+
+      </div>
+
+    </header>
+
+    <div
+      id="globalMessage"
+      class="notice hidden"
+      role="status">
+    </div>
+
+    <!-- OVERVIEW -->
+
+    <section
+      class="section active"
+      id="page-overview">
+
+      <div class="section-heading">
+        PAYMENT OVERVIEW
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-label">TOTAL ORDERS</div>
+          <div class="stat-value" id="oTotal">—</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">AWAITING PAYMENT</div>
+          <div class="stat-value" id="oPending">—</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">AWAITING VERIFICATION</div>
+          <div class="stat-value" id="oReview">—</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">PAID</div>
+          <div class="stat-value" id="oPaid">—</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">EXPIRED ORDERS</div>
+          <div class="stat-value" id="oExpired">—</div>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        LICENSE OVERVIEW
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-label">TOTAL LICENSES</div>
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-note">Generated licenses</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">ACTIVE</div>
+          <div class="stat-value" id="statActive">—</div>
+          <div class="stat-note">Currently valid</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">UNUSED</div>
+          <div class="stat-value" id="statUnused">—</div>
+          <div class="stat-note">Waiting for activation</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">EXPIRED</div>
+          <div class="stat-value" id="statExpired">—</div>
+          <div class="stat-note">Subscription ended</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">REVOKED</div>
+          <div class="stat-value" id="statRevoked">—</div>
+          <div class="stat-note">Access disabled</div>
+        </div>
+
+      </div>
+
+      <div class="section-heading">
+        PAYMENT & EMAIL DELIVERY
+      </div>
+
+      <div class="stats">
+
+        <div class="stat">
+          <div class="stat-label">REJECTED PAYMENTS</div>
+          <div class="stat-value" id="oRejected">—</div>
+          <div class="stat-note">Invalid submissions</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">EMAILS SENT</div>
+          <div class="stat-value" id="emailSent">—</div>
+          <div class="stat-note">Accepted by Gmail</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">EMAILS PENDING</div>
+          <div class="stat-value" id="emailPending">—</div>
+          <div class="stat-note">Waiting for delivery</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">EMAILS FAILED</div>
+          <div class="stat-value" id="emailFailed">—</div>
+          <div class="stat-note">Delivery retry needed</div>
+        </div>
+
+        <div class="stat">
+          <div class="stat-label">REVIEW REQUIRED</div>
+          <div class="stat-value" id="emailReview">—</div>
+          <div class="stat-note">Manual investigation</div>
+        </div>
+
+      </div>
+
+      <p class="footer-note">
+        Counts reflect loaded records
+        (up to 1,000 per table).
+      </p>
+
+      <div class="panel">
+
+        <div class="panel-head">
+
+          <div>
+            <h3>Recent Generated Keys</h3>
+            <p>Latest generated and activated licenses</p>
+          </div>
+
+          <button
+            class="btn btn-small"
+            data-goto="licenses">
+            View all
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>License ID</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+
+            <tbody id="recentLicenses"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <div class="panel-head">
+
+          <div>
+            <h3>Recent Orders</h3>
+            <p>Latest customer payment records</p>
+          </div>
+
+          <button
+            class="btn btn-small"
+            data-goto="orders">
+            View all
+          </button>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Payment Status</th>
+                <th>Email Status</th>
+              </tr>
+            </thead>
+
+            <tbody id="recentOrders"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PAYMENTS AND ORDERS -->
+
+    <section class="section" id="page-orders">
+
+      <div class="panel">
+
+        <div class="panel-head">
+
+          <div>
+
+            <h3>Payment records</h3>
+
+            <p>
+              Verify actual transactions in your GCash
+              or Maya account before approving payments.
+            </p>
+
+          </div>
+
+          <span id="orderCount" class="muted"></span>
+
+        </div>
+
+        <div class="notice warning">
+          Payment references alone are not proof of payment.
+          Confirm the actual received amount before approving.
+        </div>
+
+        <div
+          id="paymentMessage"
+          class="notice hidden"
+          role="status">
+        </div>
+
+        <div class="toolbar">
+
+          <input
+            id="orderSearch"
+            placeholder="Search email, order ID or reference…"
+          >
+
+          <select id="orderFilter">
+
+            <option value="all">
+              All payment statuses
+            </option>
+
+            <option value="awaiting_verification">
+              Awaiting verification
+            </option>
+
+            <option value="awaiting_payment">
+              Awaiting payment
+            </option>
+
+            <option value="paid">
+              Paid
+            </option>
+
+            <option value="expired">
+              Expired
+            </option>
+
+            <option value="rejected">
+              Rejected
+            </option>
+
+            <option value="failed">
+              Failed
+            </option>
+
+            <option value="cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+          <select id="emailFilter">
+
+            <option value="all">
+              All email statuses
+            </option>
+
+            <option value="sent">
+              Email sent
+            </option>
+
+            <option value="pending">
+              Email pending
+            </option>
+
+            <option value="failed">
+              Email failed
+            </option>
+
+            <option value="sending">
+              Email sending
+            </option>
+
+            <option value="review">
+              Review required
+            </option>
+
+            <option value="missing">
+              Missing delivery
+            </option>
+
+          </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table class="orders-table">
+
+            <thead>
+
+              <tr>
+                <th>Order ID</th>
+                <th>Email</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Reference</th>
+                <th>Submitted</th>
+                <th>Payment Status</th>
+                <th>Email Delivery</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="orderRows"></tbody>
+
+          </table>
+
+        </div>
+
+        <p class="footer-note">
+          SENT means Gmail accepted the email.
+          It does not guarantee inbox placement.
+          Customers should check their Spam or Junk folder.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- LICENSE MANAGEMENT -->
+
+    <section class="section" id="page-licenses">
+
+      <div class="panel">
+
+        <div class="panel-head">
+
+          <div>
+            <h3>License records</h3>
+            <p>Activation, device and subscription status</p>
+          </div>
+
+          <span class="muted" id="licenseCount">
+            0 records
+          </span>
+
+        </div>
+
+        <div class="toolbar">
+
+          <input
+            id="licenseSearch"
+            placeholder="Search license ID or device ID…"
+          >
+
+          <select id="licenseFilter">
+
+            <option value="all">All statuses</option>
+            <option value="active">Active</option>
+            <option value="unused">Unused</option>
+            <option value="expired">Expired</option>
+            <option value="revoked">Revoked</option>
+
+          </select>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>License ID</th>
+                <th>Plan</th>
+                <th>Status</th>
+                <th>Device ID</th>
+                <th>Created</th>
+                <th>Activated</th>
+                <th>Expires</th>
+                <th>Remaining</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="licenseRows"></tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- GENERATE LICENSE -->
+
+    <section class="section" id="page-generator">
+
+      <div class="panel" style="max-width:650px">
+
+        <div class="panel-head">
+
+          <div>
+
+            <h3>Generate a license</h3>
+
+            <p>
+              Manually create a license through
+              your secure license generation function.
+            </p>
+
+          </div>
+
+        </div>
+
+        <div class="generator-row">
+
+          <div>
+
+            <label for="plan">
+              Subscription duration
+            </label>
+
+            <select id="plan">
+
+              <option value="1">
+                1 day — ₱200
+              </option>
+
+              <option value="3">
+                3 days — ₱500
+              </option>
+
+              <option value="7" selected>
+                7 days — ₱1,000
+              </option>
+
+              <option value="30">
+                1 month — ₱2,500
+              </option>
+
+              <option value="90">
+                3 months — ₱5,000
+              </option>
+
+            </select>
+
+          </div>
+
+          <button
+            class="btn btn-primary"
+            id="generateBtn">
+
+            GENERATE LICENSE
+
+          </button>
+
+        </div>
+
+        <div
+          id="generatorMessage"
+          class="notice hidden">
+        </div>
+
+        <div id="keyBox" class="keybox hidden">
+
+          <div class="eyebrow">
+            New license key — copy and store it now
+          </div>
+
+          <div class="keyvalue" id="generatedKey"></div>
+
+          <button class="btn" id="copyBtn">
+            Copy license key
+          </button>
+
+        </div>
+
+        <p class="footer-note">
+          Manually generated keys are returned only
+          at generation time. Copy and store them securely.
+          Manual generation does not create a paid order
+          or automatically email a customer.
+        </p>
+
+      </div>
+
+    </section>
+
+    <p class="footer-note">
+
+      DARK CORNER ADMIN · Authorized access only ·
+      Data loaded from Supabase
+
+    </p>
+
+  </main>
+
+</div>
+
+<!-- PAYMENT CONFIRMATION -->
+
+<dialog id="paymentDialog">
+
+  <div class="eyebrow">
+    DARK CORNER / PAYMENT MANAGEMENT
+  </div>
+
+  <h2 id="dialogTitle" style="margin-top:10px">
+    Confirm payment
+  </h2>
+
+  <p class="sub" id="dialogDescription"></p>
+
+  <div class="dialog-details" id="dialogDetails"></div>
+
+  <label class="confirm-check">
+
+    <input type="checkbox" id="confirmCheck">
+
+    <span id="confirmText">
+      I have verified the actual payment.
+    </span>
+
+  </label>
+
+  <div class="dialog-actions">
+
+    <button class="btn" id="cancelPayment">
+      Cancel
+    </button>
+
+    <button
+      class="btn btn-primary"
+      id="confirmPayment"
+      disabled>
+      Confirm
+    </button>
+
+  </div>
+
+</dialog>
+
+<script>
+
+(() => {
+
+  "use strict";
+
+  /* ========================================
+     SUPABASE CONFIGURATION
+  ======================================== */
+
+  const SUPABASE_URL =
+    "https://ezddkiwmbpuonbqenyzh.supabase.co";
+
+  const SUPABASE_PUBLISHABLE_KEY =
+    "sb_publishable_QHfU3BlQrUaGHpW6932v6g_35PHcZ6j";
+
+  const $ = id => document.getElementById(id);
+
+  const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
+
+  let licenses = [];
+  let orders = [];
+  let currentKey = "";
+  let displayedSession = null;
+
+  let dashboardReady = false;
+  let dashboardLoading = false;
+  let paymentBusy = false;
+  let generatorBusy = false;
+  let revokeBusy = false;
+
+  let pendingPayment = null;
+  let sessionVersion = 0;
+  let signedInUser = null;
+
+  /* ========================================
+     SECURITY AND UTILITIES
+  ======================================== */
+
+  function escapeHTML(value){
+
+    return String(value ?? "").replace(
+      /[&<>"']/g,
+      c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      })[c]
+    );
+
+  }
+
+  function showMessage(target,text,type="error"){
+
+    target.textContent = text;
+    target.className = "notice " + type;
+
+  }
+
+  function clearMessage(target){
+
+    target.textContent = "";
+    target.className = "notice hidden";
+
+  }
+
+  function isBusy(){
+
+    return (
+      paymentBusy ||
+      generatorBusy ||
+      revokeBusy ||
+      dashboardLoading
+    );
+
+  }
+
+  function updateControls(){
+
+    $("refreshBtn").disabled = isBusy();
+
+    $("logoutBtn").disabled =
+      paymentBusy ||
+      generatorBusy ||
+      revokeBusy;
+
+    $("generateBtn").disabled =
+      !dashboardReady || isBusy();
+
+    renderOrders();
+    renderLicenses();
+
+  }
+
+  /* ========================================
+     EMAIL VALIDATION
+  ======================================== */
+
+  function validateEmail(email){
+
+    const value = email.trim();
+
+    if(!value){
+      return "Please enter your email address.";
+    }
+
+    if(!value.includes("@")){
+      return "Invalid email: Missing @. Example: abc@gmail.com";
+    }
+
+    if(value.indexOf("@") !== value.lastIndexOf("@")){
+      return "Invalid email: Only one @ symbol is allowed.";
+    }
+
+    const parts = value.split("@");
+
+    const local = parts[0];
+    const domain = parts[1];
+
+    if(!local || !/^[^\s@]+$/.test(local)){
+      return "Invalid email: Enter a valid name before @.";
+    }
+
+    if(!domain){
+      return "Invalid email: Missing domain after @.";
+    }
+
+    if(!domain.includes(".")){
+      return "Invalid email: Missing domain ending, such as .com.";
+    }
+
+    const emailPattern =
+      /^[^\s@]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?)*\.[a-zA-Z]{2,}$/;
+
+    if(!emailPattern.test(value)){
+      return "Invalid email: Enter a complete address, such as abc@gmail.com.";
+    }
+
+    return "";
+
+  }
+
+  /* ========================================
+     DATE AND STATUS UTILITIES
+  ======================================== */
+
+  function date(value){
+
+    if(!value) return "—";
+
+    const d = new Date(value);
+
+    return Number.isNaN(d.getTime())
+      ? "—"
+      : d.toLocaleString();
+
+  }
+
+  function shortId(value){
+
+    return value
+      ? String(value).slice(0,8) + "…"
+      : "—";
+
+  }
+
+  function amountText(order){
+
+    if(
+      order.amount_php !== null &&
+      order.amount_php !== undefined
+    ){
+
+      return "₱" + Number(
+        order.amount_php
+      ).toLocaleString("en-PH");
+
+    }
+
+    if(
+      order.price_usd !== null &&
+      order.price_usd !== undefined
+    ){
+
+      return "$" + Number(
+        order.price_usd
+      ).toFixed(2);
+
+    }
+
+    return "—";
+
+  }
+
+  function actualStatus(license){
+
+    if(
+      license.status === "active" &&
+      license.expires_at &&
+      Date.now() >= new Date(
+        license.expires_at
+      ).getTime()
+    ){
+
+      return "expired";
+
+    }
+
+    return license.effective_status ||
+      license.status ||
+      "unknown";
+
+  }
+
+  function remaining(value,status){
+
+    if(status === "unused"){
+      return "Not started";
+    }
+
+    if(status === "revoked"){
+      return "Revoked";
+    }
+
+    if(status === "expired"){
+      return "Expired";
+    }
+
+    if(!value){
+      return "—";
+    }
+
+    const ms =
+      new Date(value).getTime() - Date.now();
+
+    if(!Number.isFinite(ms) || ms <= 0){
+      return "Expired";
+    }
+
+    const days =
+      Math.floor(ms / 86400000);
+
+    const hours =
+      Math.floor((ms % 86400000) / 3600000);
+
+    const mins =
+      Math.floor((ms % 3600000) / 60000);
+
+    return `${days}d ${hours}h ${mins}m`;
+
+  }
+
+  function statusBadge(status){
+
+    const s = String(
+      status || "unknown"
+    ).toLowerCase();
+
+    const classes = {
+
+      active:"active-b",
+      unused:"unused-b",
+      expired:"expired-b",
+      revoked:"revoked-b",
+
+      paid:"active-b",
+      awaiting_verification:"expired-b",
+      awaiting_payment:"neutral-b",
+      rejected:"revoked-b",
+
+      sent:"active-b",
+      pending:"expired-b",
+      failed:"revoked-b",
+      sending:"unused-b",
+      missing:"revoked-b",
+      review_required:"expired-b",
+
+    };
+
+    const cls = classes[s] || "neutral-b";
+
+    return `
+      <span class="badge ${cls}">
+        ${escapeHTML(s.replace(/_/g," "))}
+      </span>
+    `;
+
+  }
+
+  function orderStatus(order){
+
+    return order.payment_status ||
+      order.status ||
+      "unknown";
+
+  }
+
+  function emailStatus(order){
+
+    if(order.status !== "paid"){
+      return "not_applicable";
+    }
+
+    return order.email_status || "missing";
+
+  }
+
+  function isTestOrder(order){
+
+    return /^TESTDC/i.test(
+      String(order.payment_reference || "")
+    );
+
+  }
+
+  /* ========================================
+     EMAIL DELIVERY DISPLAY
+  ======================================== */
+
+  function renderEmailDelivery(order){
+
+    const status = emailStatus(order);
+
+    if(status === "not_applicable"){
+
+      return `
+        <span class="muted">Not applicable</span>
+      `;
+
+    }
+
+    let result = statusBadge(status);
+
+    if(order.email_attempts){
+
+      result += `
+        <div class="email-info">
+          Attempts: ${escapeHTML(order.email_attempts)}
+        </div>
+      `;
+
+    }
+
+    if(order.email_sent_at){
+
+      result += `
+        <div class="email-info">
+          ${escapeHTML(date(order.email_sent_at))}
+        </div>
+      `;
+
+    }else if(order.last_email_attempt_at){
+
+      result += `
+        <div class="email-info">
+          Last attempt:
+          ${escapeHTML(date(order.last_email_attempt_at))}
+        </div>
+      `;
+
+    }
+
+    if(order.requires_email_review){
+
+      result += `
+        <div class="email-info" style="color:var(--yellow)">
+          Manual review required
+        </div>
+      `;
+
+    }
+
+    if(order.email_error){
+
+      result += `
+        <div class="email-info">
+          ${escapeHTML(order.email_error)}
+        </div>
+      `;
+
+    }
+
+    return result;
+
+  }
+
+  /* ========================================
+     PAYMENT ACTION BUTTONS
+  ======================================== */
+
+  function renderPaymentActions(order){
+
+    const status = orderStatus(order);
+
+    const disabled =
+      isBusy() || !dashboardReady;
+
+    const disabledAttr =
+      disabled ? "disabled" : "";
+
+    const id = escapeHTML(order.id);
+
+    if(status === "awaiting_verification"){
+
+      const testOrder = isTestOrder(order);
+
+      return `
+
+        <div class="action-group">
+
+          <button
+            class="btn btn-success btn-small"
+            data-payment="approve"
+            data-order="${id}"
+            ${disabled || testOrder ? "disabled" : ""}
+            title="${testOrder
+              ? "Test payments cannot be approved"
+              : "Approve verified payment"}">
+
+            Approve
+
+          </button>
+
+          <button
+            class="btn btn-danger btn-small"
+            data-payment="reject"
+            data-order="${id}"
+            ${disabledAttr}>
+
+            Reject
+
+          </button>
+
+        </div>
+
+        ${testOrder ? `
+          <div class="email-info">
+            Test payment — approval disabled
+          </div>
+        ` : ""}
+
+      `;
+
+    }
+
+    if(order.can_retry_email){
+
+      return `
+
+        <button
+          class="btn btn-small"
+          data-payment="retry_email"
+          data-order="${id}"
+          ${disabledAttr}>
+
+          ↻ Retry Email
+
+        </button>
+
+      `;
+
+    }
+
+    if(order.requires_email_review){
+
+      return `
+        <span style="color:var(--yellow)">
+          Review required
+        </span>
+      `;
+
+    }
+
+    if(emailStatus(order) === "sent"){
+
+      return `
+        <span style="color:var(--green)">
+          Completed
+        </span>
+      `;
+
+    }
+
+    if(emailStatus(order) === "sending"){
+
+      return `
+        <span class="muted">
+          Processing…
+        </span>
+      `;
+
+    }
+
+    return `<span class="muted">—</span>`;
+
+  }
+
+  /* ========================================
+     PAYMENT RECORDS
+  ======================================== */
+
+  function renderOrders(){
+
+    const q = $("orderSearch")
+      .value.trim().toLowerCase();
+
+    const filter = $("orderFilter").value;
+
+    const emailFilter = $("emailFilter").value;
+
+    const rows = orders.filter(order => {
+
+      const matchesStatus =
+        filter === "all" ||
+        orderStatus(order) === filter;
+
+      const matchesEmail =
+        emailFilter === "all" ||
+        (
+          emailFilter === "review"
+            ? Boolean(order.requires_email_review)
+            : emailStatus(order) === emailFilter
+        );
+
+      const matchesSearch = [
+
+        order.id,
+        order.customer_email,
+        order.payment_reference,
+        order.provider_reference,
+        order.license_key_id
+
+      ].some(value =>
+        String(value ?? "")
+          .toLowerCase()
+          .includes(q)
+      );
+
+      return (
+        matchesStatus &&
+        matchesEmail &&
+        matchesSearch
+      );
+
+    });
+
+    $("orderCount").textContent =
+      `${rows.length} records`;
+
+    $("orderRows").innerHTML = rows.map(order => {
+
+      const reference =
+        order.payment_reference ||
+        order.provider_reference ||
+        "—";
+
+      const method =
+        order.payment_method ||
+        order.payment_provider ||
+        "—";
+
+      return `
+
+        <tr>
+
+          <td
+            class="mono"
+            title="${escapeHTML(order.id)}">
+
+            ${escapeHTML(shortId(order.id))}
+
+          </td>
+
+          <td>
+            ${escapeHTML(order.customer_email || "—")}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              order.plan_label ||
+              `${order.plan_days} days`
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(amountText(order))}
+          </td>
+
+          <td>
+            ${escapeHTML(method)}
+          </td>
+
+          <td class="mono">
+            ${escapeHTML(reference)}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              date(order.payment_submitted_at)
+            )}
+          </td>
+
+          <td>
+            ${statusBadge(orderStatus(order))}
+          </td>
+
+          <td>
+            ${renderEmailDelivery(order)}
+          </td>
+
+          <td>
+            ${renderPaymentActions(order)}
+          </td>
+
+        </tr>
+
+      `;
+
+    }).join("") || `
+
+      <tr>
+        <td colspan="10" class="empty">
+          No matching orders.
+        </td>
+      </tr>
+
+    `;
+
+  }
+
+  /* ========================================
+     DASHBOARD STATISTICS
+  ======================================== */
+
+  function renderStats(){
+
+    const counts = {
+      active:0,
+      unused:0,
+      expired:0,
+      revoked:0
+    };
+
+    licenses.forEach(license => {
+
+      const status = actualStatus(license);
+
+      if(counts[status] !== undefined){
+        counts[status]++;
+      }
+
+    });
+
+    $("statTotal").textContent = licenses.length;
+    $("statActive").textContent = counts.active;
+    $("statUnused").textContent = counts.unused;
+    $("statExpired").textContent = counts.expired;
+    $("statRevoked").textContent = counts.revoked;
+
+    $("oTotal").textContent = orders.length;
+
+    const orderCounts = [
+
+      ["oPending","awaiting_payment"],
+      ["oReview","awaiting_verification"],
+      ["oPaid","paid"],
+      ["oExpired","expired"],
+      ["oRejected","rejected"]
+
+    ];
+
+    for(const [id,status] of orderCounts){
+
+      $(id).textContent = orders.filter(
+        order => orderStatus(order) === status
+      ).length;
+
+    }
+
+    $("emailSent").textContent = orders.filter(
+      order => emailStatus(order) === "sent"
+    ).length;
+
+    $("emailPending").textContent = orders.filter(
+      order => emailStatus(order) === "pending"
+    ).length;
+
+    $("emailFailed").textContent = orders.filter(
+      order => emailStatus(order) === "failed"
+    ).length;
+
+    $("emailReview").textContent = orders.filter(
+      order => order.requires_email_review
+    ).length;
+
+  }
+
+  /* ========================================
+     RECENT LICENSES
+  ======================================== */
+
+  function renderRecent(){
+
+    $("recentLicenses").innerHTML =
+      licenses.slice(0,6).map(license => {
+
+        const status = actualStatus(license);
+
+        return `
+
+          <tr>
+
+            <td
+              class="mono"
+              title="${escapeHTML(license.id)}">
+
+              ${escapeHTML(shortId(license.id))}
+
+            </td>
+
+            <td>
+
+              ${escapeHTML(
+                license.plan_label ||
+                `${license.plan_days} days`
+              )}
+
+            </td>
+
+            <td>
+              ${statusBadge(status)}
+            </td>
+
+            <td>
+              ${escapeHTML(date(license.created_at))}
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("") || `
+
+        <tr>
+          <td colspan="4" class="empty">
+            No generated licenses found.
+          </td>
+        </tr>
+
+      `;
+
+    $("recentOrders").innerHTML =
+      orders.slice(0,6).map(order => `
+
+        <tr>
+
+          <td
+            class="mono"
+            title="${escapeHTML(order.id)}">
+
+            ${escapeHTML(shortId(order.id))}
+
+          </td>
+
+          <td>
+            ${escapeHTML(order.customer_email || "—")}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              order.plan_label ||
+              `${order.plan_days} days`
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(amountText(order))}
+          </td>
+
+          <td>
+            ${statusBadge(orderStatus(order))}
+          </td>
+
+          <td>
+            ${statusBadge(emailStatus(order))}
+          </td>
+
+        </tr>
+
+      `).join("") || `
+
+        <tr>
+          <td colspan="6" class="empty">
+            No customer orders found.
+          </td>
+        </tr>
+
+      `;
+
+  }
+
+  /* ========================================
+     LICENSE RECORDS
+  ======================================== */
+
+  function renderLicenses(){
+
+    const q = $("licenseSearch")
+      .value.trim().toLowerCase();
+
+    const filter = $("licenseFilter").value;
+
+    const rows = licenses.filter(license => {
+
+      const status = actualStatus(license);
+
+      const matchesStatus =
+        filter === "all" ||
+        status === filter;
+
+      const matchesSearch =
+        !q ||
+        String(license.id)
+          .toLowerCase().includes(q) ||
+        String(license.device_id || "")
+          .toLowerCase().includes(q);
+
+      return matchesStatus && matchesSearch;
+
+    });
+
+    $("licenseCount").textContent =
+      `${rows.length} records`;
+
+    $("licenseRows").innerHTML =
+      rows.map(license => {
+
+        const status = actualStatus(license);
+
+        const device =
+          license.device_id || "Not activated";
+
+        const shortDevice =
+          device.length > 25
+            ? device.slice(0,25) + "…"
+            : device;
+
+        const action =
+          status !== "revoked"
+            ? `
+
+              <button
+                class="btn btn-danger btn-small"
+                data-revoke="${escapeHTML(license.id)}"
+                ${isBusy() || !dashboardReady
+                  ? "disabled"
+                  : ""}>
+
+                Revoke
+
+              </button>
+
+            `
+            : `<span class="muted">Disabled</span>`;
+
+        return `
+
+          <tr>
+
+            <td
+              class="mono"
+              title="${escapeHTML(license.id)}">
+
+              ${escapeHTML(shortId(license.id))}
+
+            </td>
+
+            <td>
+
+              ${escapeHTML(
+                license.plan_label ||
+                `${license.plan_days} days`
+              )}
+
+            </td>
+
+            <td>
+              ${statusBadge(status)}
+            </td>
+
+            <td
+              class="mono"
+              title="${escapeHTML(device)}">
+
+              ${escapeHTML(shortDevice)}
+
+            </td>
+
+            <td>
+              ${escapeHTML(date(license.created_at))}
+            </td>
+
+            <td>
+              ${escapeHTML(date(license.activated_at))}
+            </td>
+
+            <td>
+              ${escapeHTML(date(license.expires_at))}
+            </td>
+
+            <td>
+
+              ${escapeHTML(
+                remaining(license.expires_at,status)
+              )}
+
+            </td>
+
+            <td>
+              ${action}
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("") || `
+
+        <tr>
+          <td colspan="9" class="empty">
+            No matching licenses.
+          </td>
+        </tr>
+
+      `;
+
+  }
+
+  /* ========================================
+     EDGE FUNCTION REQUESTS
+  ======================================== */
+
+  async function invokeFunction(name,body){
+
+    const {data,error} =
+      await db.functions.invoke(name,{body});
+
+    if(error){
+
+      let detail =
+        error.message || "Request failed.";
+
+      try{
+
+        const response =
+          await error.context?.json();
+
+        if(response?.error){
+          detail = response.error;
+        }
+
+      }catch(_){}
+
+      throw new Error(detail);
+
+    }
+
+    if(data?.error){
+
+      throw new Error(data.error);
+
+    }
+
+    if(!data){
+
+      throw new Error("Empty server response.");
+
+    }
+
+    return data;
+
+  }
+
+  async function callAdmin(action,extra={}){
+
+    return await invokeFunction(
+      "admin-dashboard",
+      {
+        action,
+        ...extra
+      }
+    );
+
+  }
+
+  /* ========================================
+     LOAD DASHBOARD
+  ======================================== */
+
+  async function loadDashboard(){
+
+    if(dashboardLoading || !signedInUser){
+      return false;
+    }
+
+    const version = sessionVersion;
+
+    dashboardLoading = true;
+    dashboardReady = false;
+
+    $("refreshBtn").textContent = "Loading…";
+
+    updateControls();
+
+    try{
+
+      const data = await callAdmin("list");
+
+      if(version !== sessionVersion){
+        return false;
+      }
+
+      if(data.success !== true){
+
+        throw new Error(
+          "Dashboard request was not successful."
+        );
+
+      }
+
+      licenses = data.licenses || [];
+      orders = data.orders || [];
+
+      licenses.sort((a,b) =>
+        new Date(b.created_at || 0) -
+        new Date(a.created_at || 0)
+      );
+
+      orders.sort((a,b) =>
+        new Date(b.created_at || 0) -
+        new Date(a.created_at || 0)
+      );
+
+      dashboardReady = true;
+
+      renderStats();
+      renderRecent();
+
+      clearMessage($("globalMessage"));
+
+      return true;
+
+    }catch(err){
+
+      if(version !== sessionVersion){
+        return false;
+      }
+
+      dashboardReady = false;
+
+      showMessage(
+        $("globalMessage"),
+        (err.message || "Could not load dashboard.") +
+        " Refresh before performing any actions."
+      );
+
+      return false;
+
+    }finally{
+
+      if(version === sessionVersion){
+
+        dashboardLoading = false;
+
+        $("refreshBtn").textContent = "↻ Refresh";
+
+        updateControls();
+
+      }
+
+    }
+
+  }
+
+  /* ========================================
+     PAGE NAVIGATION
+  ======================================== */
+
+  function showPage(page){
+
+    document.querySelectorAll(".section")
+      .forEach(element =>
+        element.classList.remove("active")
+      );
+
+    document.querySelectorAll(".nav-btn")
+      .forEach(element =>
+        element.classList.remove("active")
+      );
+
+    $("page-" + page)
+      .classList.add("active");
+
+    document.querySelector(
+      `.nav-btn[data-page="${page}"]`
+    )?.classList.add("active");
+
+    const titles = {
+
+      overview:"Overview",
+      orders:"Payments & Orders",
+      licenses:"License Management",
+      generator:"Generate License"
+
+    };
+
+    $("pageTitle").textContent =
+      titles[page] || "Overview";
+
+  }
+
+  /* ========================================
+     AUTHENTICATION
+  ======================================== */
+
+  function showSignedIn(session){
+
+    if(!session || !session.user){
+      return;
+    }
+
+    if(signedInUser === session.user.id){
+
+      displayedSession = session.access_token;
+
+      return;
+
+    }
+
+    sessionVersion++;
+
+    signedInUser = session.user.id;
+
+    displayedSession = session.access_token;
+
+    dashboardLoading = false;
+    dashboardReady = false;
+
+    licenses = [];
+    orders = [];
+    currentKey = "";
+
+    $("generatedKey").textContent = "";
+    $("keyBox").classList.add("hidden");
+
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+
+    $("signedInAs").textContent =
+      session.user.email || "Administrator";
+
+    $("password").value = "";
+
+    clearMessage($("loginMessage"));
+    clearMessage($("paymentMessage"));
+    clearMessage($("generatorMessage"));
+
+    showPage("overview");
+
+    renderStats();
+    renderRecent();
+
+    loadDashboard();
+
+  }
+
+  function showSignedOut(){
+
+    sessionVersion++;
+
+    displayedSession = null;
+    signedInUser = null;
+
+    dashboardReady = false;
+    dashboardLoading = false;
+
+    paymentBusy = false;
+    generatorBusy = false;
+    revokeBusy = false;
+
+    pendingPayment = null;
+
+    if($("paymentDialog").open){
+      $("paymentDialog").close();
+    }
+
+    licenses = [];
+    orders = [];
+    currentKey = "";
+
+    $("generatedKey").textContent = "";
+    $("keyBox").classList.add("hidden");
+
+    clearMessage($("paymentMessage"));
+    clearMessage($("globalMessage"));
+    clearMessage($("generatorMessage"));
+
+    renderStats();
+    renderRecent();
+    updateControls();
+
+    $("app").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+
+    $("password").value = "";
+
+  }
+
+  $("email").addEventListener("input",() => {
+
+    $("email").classList.remove("invalid");
+
+    clearMessage($("loginMessage"));
+
+  });
+
+  $("loginForm").addEventListener(
+    "submit",
+    async event => {
+
+      event.preventDefault();
+
+      clearMessage($("loginMessage"));
+
+      const email = $("email").value.trim();
+
+      const password = $("password").value;
+
+      const emailError = validateEmail(email);
+
+      if(emailError){
+
+        $("email").classList.add("invalid");
+
+        showMessage(
+          $("loginMessage"),
+          emailError
+        );
+
+        $("email").focus();
+
+        return;
+
+      }
+
+      $("email").classList.remove("invalid");
+
+      if(!password){
+
+        showMessage(
+          $("loginMessage"),
+          "Please enter your password."
+        );
+
+        $("password").focus();
+
+        return;
+
+      }
+
+      const btn = $("loginBtn");
+
+      btn.disabled = true;
+      btn.textContent = "Signing in…";
+
+      try{
+
+        const {data,error} =
+          await db.auth.signInWithPassword({
+            email,
+            password
+          });
+
+        if(error){
+          throw error;
+        }
+
+        if(data.session){
+          showSignedIn(data.session);
+        }
+
+      }catch(err){
+
+        showMessage(
+          $("loginMessage"),
+          err.message || "Sign-in failed."
+        );
+
+      }finally{
+
+        btn.disabled = false;
+        btn.textContent = "SIGN IN";
+
+      }
+
+    }
+  );
+
+  /* ========================================
+     NAVIGATION EVENTS
+  ======================================== */
+
+  $("logoutBtn").addEventListener(
+    "click",
+    async () => {
+
+      if(
+        paymentBusy ||
+        generatorBusy ||
+        revokeBusy
+      ){
+        return;
+      }
+
+      const {error} = await db.auth.signOut();
+
+      if(error){
+
+        showMessage(
+          $("globalMessage"),
+          error.message || "Sign out failed."
+        );
+
+      }else{
+
+        showSignedOut();
+
+      }
+
+    }
+  );
+
+  $("refreshBtn").addEventListener(
+    "click",
+    () => {
+
+      if(!isBusy()){
+        loadDashboard();
+      }
+
+    }
+  );
+
+  document.querySelectorAll(".nav-btn")
+    .forEach(btn => {
+
+      btn.addEventListener("click",() =>
+        showPage(btn.dataset.page)
+      );
+
+    });
+
+  document.querySelectorAll("[data-goto]")
+    .forEach(btn => {
+
+      btn.addEventListener("click",() =>
+        showPage(btn.dataset.goto)
+      );
+
+    });
+
+  $("orderSearch").addEventListener(
+    "input",
+    renderOrders
+  );
+
+  $("orderFilter").addEventListener(
+    "change",
+    renderOrders
+  );
+
+  $("emailFilter").addEventListener(
+    "change",
+    renderOrders
+  );
+
+  $("licenseSearch").addEventListener(
+    "input",
+    renderLicenses
+  );
+
+  $("licenseFilter").addEventListener(
+    "change",
+    renderLicenses
+  );
+
+  /* ========================================
+     PAYMENT CONFIRMATION DIALOG
+  ======================================== */
+
+  function openPaymentDialog(action,order){
+
+    if(isBusy() || !dashboardReady){
+      return;
+    }
+
+    if(action === "approve"){
+
+      if(
+        orderStatus(order) !== "awaiting_verification" ||
+        isTestOrder(order)
+      ){
+
+        showMessage(
+          $("paymentMessage"),
+          "This payment cannot be approved."
+        );
+
+        return;
+
+      }
+
+    }else if(action === "reject"){
+
+      if(orderStatus(order) !== "awaiting_verification"){
+        return;
+      }
+
+    }else if(action === "retry_email"){
+
+      if(!order.can_retry_email){
+        return;
+      }
+
+    }else{
+
+      return;
+
+    }
+
+    pendingPayment = {
+
+      action,
+
+      orderId:order.id,
+
+      version:sessionVersion,
+
+      reference:order.payment_reference,
+
+      amount:order.amount_php,
+
+      email:order.customer_email
+
+    };
+
+    $("confirmCheck").checked = false;
+    $("confirmPayment").disabled = true;
+
+    $("dialogDetails").textContent =
+
+      `Order ID: ${order.id}\n` +
+      `Customer: ${order.customer_email || "—"}\n` +
+      `Plan: ${order.plan_label || order.plan_days + " days"}\n` +
+      `Amount: ${amountText(order)}\n` +
+      `Method: ${order.payment_method || "—"}\n` +
+      `Reference: ${order.payment_reference || "—"}\n` +
+      `Submitted: ${date(order.payment_submitted_at)}`;
+
+    if(action === "approve"){
+
+      $("dialogTitle").textContent =
+        "Approve payment";
+
+      $("dialogDescription").textContent =
+        "This will mark the order as paid, generate a license and email it to the customer.";
+
+      $("confirmText").textContent =
+        "I have independently verified the actual received payment, amount and transaction reference.";
+
+      $("confirmPayment").textContent =
+        "Approve Payment";
+
+      $("confirmPayment").className =
+        "btn btn-success";
+
+    }else if(action === "reject"){
+
+      $("dialogTitle").textContent =
+        "Reject payment";
+
+      $("dialogDescription").textContent =
+        "This payment submission will be rejected. No license will be generated.";
+
+      $("confirmText").textContent =
+        "I confirm that this payment submission should be rejected.";
+
+      $("confirmPayment").textContent =
+        "Reject Payment";
+
+      $("confirmPayment").className =
+        "btn btn-danger";
+
+    }else{
+
+      $("dialogTitle").textContent =
+        "Retry license email";
+
+      $("dialogDescription").textContent =
+        "The existing license will be sent again. A new license will not be generated.";
+
+      $("confirmText").textContent =
+        "I confirm that the existing license should be emailed to this customer.";
+
+      $("confirmPayment").textContent =
+        "Retry Email";
+
+      $("confirmPayment").className =
+        "btn btn-primary";
+
+    }
+
+    $("paymentDialog").showModal();
+
+  }
+
+  $("confirmCheck").addEventListener(
+    "change",
+    () => {
+
+      $("confirmPayment").disabled =
+        !$("confirmCheck").checked;
+
+    }
+  );
+
+  $("cancelPayment").addEventListener(
+    "click",
+    () => {
+
+      pendingPayment = null;
+
+      $("paymentDialog").close();
+
+    }
+  );
+
+  $("paymentDialog").addEventListener(
+    "cancel",
+    () => {
+
+      pendingPayment = null;
+
+    }
+  );
+
+  $("orderRows").addEventListener(
+    "click",
+    event => {
+
+      const btn =
+        event.target.closest("[data-payment]");
+
+      if(
+        !btn ||
+        btn.disabled ||
+        isBusy() ||
+        !dashboardReady
+      ){
+
+        return;
+
+      }
+
+      const order = orders.find(
+        item => item.id === btn.dataset.order
+      );
+
+      if(!order){
+        return;
+      }
+
+      openPaymentDialog(
+        btn.dataset.payment,
+        order
+      );
+
+    }
+  );
+
+  /* ========================================
+     APPROVE / REJECT / RETRY EMAIL
+  ======================================== */
+
+  $("confirmPayment").addEventListener(
+    "click",
+    async () => {
+
+      if(
+        !pendingPayment ||
+        !$("confirmCheck").checked ||
+        isBusy() ||
+        !dashboardReady
+      ){
+
+        return;
+
+      }
+
+      const request = pendingPayment;
+
+      pendingPayment = null;
+
+      $("paymentDialog").close();
+
+      if(request.version !== sessionVersion){
+        return;
+      }
+
+      const order = orders.find(
+        item => item.id === request.orderId
+      );
+
+      if(!order){
+
+        showMessage(
+          $("paymentMessage"),
+          "Order not found. Refresh the dashboard."
+        );
+
+        return;
+
+      }
+
+      if(
+        order.payment_reference !== request.reference ||
+        order.amount_php !== request.amount ||
+        order.customer_email !== request.email
+      ){
+
+        showMessage(
+          $("paymentMessage"),
+          "Order details changed. Review the order again."
+        );
+
+        return;
+
+      }
+
+      const action = request.action;
+
+      if(
+        action === "approve" &&
+        (
+          orderStatus(order) !== "awaiting_verification" ||
+          isTestOrder(order)
+        )
+      ){
+
+        return;
+
+      }
+
+      if(
+        action === "reject" &&
+        orderStatus(order) !== "awaiting_verification"
+      ){
+
+        return;
+
+      }
+
+      if(
+        action === "retry_email" &&
+        !order.can_retry_email
+      ){
+
+        return;
+
+      }
+
+      const version = sessionVersion;
+
+      paymentBusy = true;
+
+      updateControls();
+
+      const target = $("paymentMessage");
+
+      showMessage(
+        target,
+        action === "approve"
+          ? "Approving payment and delivering license. Please wait…"
+          : action === "reject"
+            ? "Rejecting payment. Please wait…"
+            : "Retrying license email. Please wait…",
+        "warning"
+      );
+
+      try{
+
+        const payload = {
+
+          action,
+
+          order_id:order.id
+
+        };
+
+        if(action === "approve"){
+
+          payload.payment_verified = true;
+
+        }
+
+        const data = await invokeFunction(
+          "payment-management",
+          payload
+        );
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        const refreshed = await loadDashboard();
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        const refreshNote = refreshed
+          ? ""
+          : "\nDashboard refresh failed. Refresh manually before another action.";
+
+        if(action === "approve"){
+
+          if(
+            data.success === true &&
+            data.payment_status === "paid"
+          ){
+
+            if(data.email_status === "sent"){
+
+              showMessage(
+                target,
+                "Payment approved successfully.\n" +
+                "License generated and email accepted by Gmail.\n" +
+                "Customer: " + order.customer_email +
+                refreshNote,
+                "success"
+              );
+
+            }else{
+
+              showMessage(
+                target,
+                "Payment approved and license saved.\n" +
+                "Email status: " +
+                String(data.email_status || "unknown") +
+                "\n" +
+                (data.message || "Review email delivery.") +
+                refreshNote,
+                "warning"
+              );
+
+            }
+
+          }else{
+
+            showMessage(
+              target,
+              (data.message || "Approval was not confirmed.") +
+              refreshNote
+            );
+
+          }
+
+        }else if(action === "reject"){
+
+          if(
+            data.success === true &&
+            data.payment_status === "rejected"
+          ){
+
+            showMessage(
+              target,
+              "Payment rejected successfully. No license was generated." +
+              refreshNote,
+              "success"
+            );
+
+          }else{
+
+            showMessage(
+              target,
+              (data.message || "Rejection was not confirmed.") +
+              refreshNote
+            );
+
+          }
+
+        }else if(action === "retry_email"){
+
+          if(
+            data.success === true &&
+            data.email_status === "sent"
+          ){
+
+            showMessage(
+              target,
+              (data.message || "License email accepted by Gmail.") +
+              refreshNote,
+              "success"
+            );
+
+          }else{
+
+            showMessage(
+              target,
+              (data.message || "Email delivery requires review.") +
+              refreshNote,
+              "warning"
+            );
+
+          }
+
+        }
+
+      }catch(err){
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        await loadDashboard();
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        showMessage(
+          target,
+          (err.message || "Payment request failed.") +
+          "\nCheck the refreshed order status before retrying."
+        );
+
+      }finally{
+
+        if(version === sessionVersion){
+
+          paymentBusy = false;
+
+          updateControls();
+
+        }
+
+      }
+
+    }
+  );
+
+  /* ========================================
+     GENERATE LICENSE
+  ======================================== */
+
+  $("generateBtn").addEventListener(
+    "click",
+    async () => {
+
+      if(isBusy() || !dashboardReady){
+        return;
+      }
+
+      const version = sessionVersion;
+
+      const btn = $("generateBtn");
+
+      clearMessage($("generatorMessage"));
+
+      $("keyBox").classList.add("hidden");
+
+      currentKey = "";
+      $("generatedKey").textContent = "";
+
+      generatorBusy = true;
+
+      btn.textContent = "GENERATING…";
+
+      updateControls();
+
+      try{
+
+        const plan_days =
+          Number($("plan").value);
+
+        const data = await invokeFunction(
+          "generate-license",
+          {plan_days}
+        );
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        const key =
+          data?.key ||
+          data?.license_key ||
+          data?.licenseKey;
+
+        if(!key){
+
+          throw new Error(
+            "No license key was returned."
+          );
+
+        }
+
+        currentKey = key;
+
+        $("generatedKey").textContent = key;
+
+        $("keyBox").classList.remove("hidden");
+
+        showMessage(
+          $("generatorMessage"),
+          "License generated successfully. Copy and store this key now.",
+          "success"
+        );
+
+        await loadDashboard();
+
+      }catch(err){
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        showMessage(
+          $("generatorMessage"),
+          (err.message || "Could not generate license.") +
+          " Check license records before retrying."
+        );
+
+      }finally{
+
+        if(version === sessionVersion){
+
+          generatorBusy = false;
+
+          btn.textContent = "GENERATE LICENSE";
+
+          updateControls();
+
+        }
+
+      }
+
+    }
+  );
+
+  /* ========================================
+     COPY LICENSE
+  ======================================== */
+
+  $("copyBtn").addEventListener(
+    "click",
+    async () => {
+
+      if(!currentKey){
+        return;
+      }
+
+      try{
+
+        await navigator.clipboard.writeText(
+          currentKey
+        );
+
+        $("copyBtn").textContent = "Copied!";
+
+        setTimeout(() => {
+
+          $("copyBtn").textContent =
+            "Copy license key";
+
+        },1500);
+
+      }catch(_){
+
+        showMessage(
+          $("generatorMessage"),
+          "Clipboard blocked. Select and copy the key manually."
+        );
+
+      }
+
+    }
+  );
+
+  /* ========================================
+     REVOKE LICENSE
+  ======================================== */
+
+  $("licenseRows").addEventListener(
+    "click",
+    async event => {
+
+      const btn =
+        event.target.closest("[data-revoke]");
+
+      if(
+        !btn ||
+        btn.disabled ||
+        isBusy() ||
+        !dashboardReady
+      ){
+
+        return;
+
+      }
+
+      const id = btn.dataset.revoke;
+
+      if(!confirm(
+        "Revoke this license? The customer will no longer be able to activate or verify it."
+      )){
+
+        return;
+
+      }
+
+      const version = sessionVersion;
+
+      revokeBusy = true;
+
+      updateControls();
+
+      try{
+
+        const data = await callAdmin(
+          "revoke",
+          {
+            license_id:id
+          }
+        );
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        if(data.success !== true){
+
+          throw new Error(
+            "Revocation was not confirmed."
+          );
+
+        }
+
+        const refreshed = await loadDashboard();
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        showMessage(
+          $("globalMessage"),
+          "License revoked successfully." +
+          (
+            refreshed
+              ? ""
+              : " Refresh the dashboard manually."
+          ),
+          refreshed ? "success" : "warning"
+        );
+
+      }catch(err){
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        await loadDashboard();
+
+        if(version !== sessionVersion){
+          return;
+        }
+
+        showMessage(
+          $("globalMessage"),
+          err.message || "Could not revoke license."
+        );
+
+      }finally{
+
+        if(version === sessionVersion){
+
+          revokeBusy = false;
+
+          updateControls();
+
+        }
+
+      }
+
+    }
+  );
+
+  /* ========================================
+     SESSION MANAGEMENT
+  ======================================== */
+
+  db.auth.onAuthStateChange(
+    (_event,session) => {
+
+      setTimeout(() => {
+
+        if(session){
+
+          showSignedIn(session);
+
+        }else{
+
+          showSignedOut();
+
+        }
+
+      },0);
+
+    }
+  );
+
+  db.auth.getSession().then(({data,error}) => {
+
+    if(!error && data.session){
+
+      showSignedIn(data.session);
+
+    }else{
+
+      showSignedOut();
+
+    }
+
+  });
+
+})();
+
+</script>
+
+</body>
+</html>
