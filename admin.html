@@ -1817,6 +1817,12 @@ dialog::backdrop{
 
     const id = escapeHTML(order.id);
 
+    if(order.can_delete === true){
+      return `<button class="btn btn-danger btn-small"
+        data-payment="delete_order" data-order="${id}"
+        ${disabledAttr}>Delete</button>`;
+    }
+
     if(status === "awaiting_verification"){
 
       const testOrder = isTestOrder(order);
@@ -2843,6 +2849,9 @@ dialog::backdrop{
         return;
       }
 
+    }else if(action === "delete_order"){
+      if(order.can_delete !== true) return;
+
     }else if(action === "retry_email"){
 
       if(!order.can_retry_email){
@@ -2918,6 +2927,12 @@ dialog::backdrop{
       $("confirmPayment").className =
         "btn btn-danger";
 
+    }else if(action === "delete_order"){
+      $("dialogTitle").textContent = "Delete order";
+      $("dialogDescription").textContent = "This order will be permanently deleted. This cannot be undone.";
+      $("confirmText").textContent = "I confirm this is an unwanted order and no actual payment was received.";
+      $("confirmPayment").textContent = "Delete Order";
+      $("confirmPayment").className = "btn btn-danger";
     }else{
 
       $("dialogTitle").textContent =
@@ -3065,6 +3080,7 @@ dialog::backdrop{
       }
 
       const action = request.action;
+      if(action === "delete_order" && order.can_delete !== true) return;
 
       if(
         action === "approve" &&
@@ -3110,7 +3126,9 @@ dialog::backdrop{
           ? "Approving payment and delivering license. Please wait…"
           : action === "reject"
             ? "Rejecting payment. Please wait…"
-            : "Retrying license email. Please wait…",
+            : action === "delete_order"
+              ? "Deleting order. Please wait…"
+              : "Retrying license email. Please wait…",
         "warning"
       );
 
@@ -3130,8 +3148,9 @@ dialog::backdrop{
 
         }
 
+        if(action === "delete_order") payload.confirm_delete = true;
         const data = await invokeFunction(
-          "payment-management",
+          action === "delete_order" ? "admin-dashboard" : "payment-management",
           payload
         );
 
@@ -3216,6 +3235,11 @@ dialog::backdrop{
 
           }
 
+        }else if(action === "delete_order"){
+          const deleted = data.success === true && data.order_id === order.id;
+          showMessage(target,
+            (deleted ? "Order deleted successfully." : "Order deletion was not confirmed.") + refreshNote,
+            deleted ? "success" : "error");
         }else if(action === "retry_email"){
 
           if(
