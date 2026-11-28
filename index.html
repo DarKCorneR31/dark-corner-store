@@ -127,7 +127,7 @@ h1{
   border:1px solid #29292d;
   border-radius:13px;
   padding:22px;
-  min-height:170px;
+  min-height:190px;
   color:white;
   cursor:pointer;
   transition:border-color .18s,transform .18s,background .18s,box-shadow .18s;
@@ -213,14 +213,26 @@ h1{
   margin-top:5px
 }
 
+.savings{
+  display:inline-block;
+  margin-top:11px;
+  padding:5px 8px;
+  border:1px solid rgba(74,222,128,.25);
+  border-radius:5px;
+  color:#4ade80;
+  background:rgba(74,222,128,.07);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.03em
+}
+
 .p1{--accent:#a1a1aa;--tint:#171719}
 .p2{--accent:#38bdf8;--tint:#0b1b22}
 .p3{--accent:#e8bd64;--tint:#211a0d}
 .p4{--accent:#f5b942;--tint:#211a0d}
 .p5{--accent:#4ade80;--tint:#0c2014}
-.p6{--accent:#fb7185;--tint:#241016}
 
-/* MOST POPULAR HIGHLIGHT */
+/* MOST POPULAR */
 
 .plan.best-plan{
   border:1.5px solid #b88b35;
@@ -228,7 +240,7 @@ h1{
     radial-gradient(ellipse at top,rgba(232,189,100,.13),transparent 68%),
     #100e0a;
   box-shadow:0 0 20px rgba(232,189,100,.09);
-  transform:translateY(-3px);
+  transform:translateY(-3px)
 }
 
 .plan.best-plan:hover{
@@ -251,17 +263,6 @@ h1{
   margin-bottom:13px
 }
 
-.best-plan .plan-top{
-  margin-top:0
-}
-
-.daily-price{
-  color:#d6b66f;
-  font-size:10px;
-  margin-top:7px;
-  letter-spacing:.03em
-}
-
 /* CHECKOUT */
 
 .checkout{
@@ -273,9 +274,7 @@ h1{
   display:none
 }
 
-.checkout.show{
-  display:block
-}
+.checkout.show{display:block}
 
 .checkout h3{
   margin:0 0 5px;
@@ -324,13 +323,8 @@ h1{
   outline:none
 }
 
-.email-input:focus{
-  border-color:#aaa
-}
-
-.email-input::placeholder{
-  color:#666
-}
+.email-input:focus{border-color:#aaa}
+.email-input::placeholder{color:#666}
 
 .email-help{
   font-size:11px;
@@ -354,10 +348,7 @@ h1{
   margin-top:18px
 }
 
-.paybutton:hover{
-  background:#d9d9d9
-}
-
+.paybutton:hover{background:#d9d9d9}
 .paybutton:disabled{
   opacity:.55;
   cursor:not-allowed
@@ -372,13 +363,9 @@ h1{
   background:#111
 }
 
-.notice.show{
-  display:block
-}
+.notice.show{display:block}
 
-.notice strong{
-  font-size:12px
-}
+.notice strong{font-size:12px}
 
 .notice p{
   color:#aaa;
@@ -406,39 +393,24 @@ footer{
 /* TABLET */
 
 @media(max-width:760px){
-  .plans{
-    grid-template-columns:repeat(2,minmax(0,1fr))
-  }
+  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
 /* MOBILE */
 
 @media(max-width:560px){
-  .hero{
-    padding:58px 4px 38px
-  }
-
+  .hero{padding:58px 4px 38px}
   .plans{
     grid-template-columns:1fr;
     gap:12px
   }
-
   .section-head{
     align-items:start;
     flex-direction:column
   }
-
-  .plan{
-    min-height:145px
-  }
-
-  .plan.best-plan{
-    transform:none
-  }
-
-  .plan.best-plan:hover{
-    transform:translateY(-2px)
-  }
+  .plan{min-height:165px}
+  .plan.best-plan{transform:none}
+  .plan.best-plan:hover{transform:translateY(-2px)}
 }
 </style>
 </head>
@@ -477,7 +449,7 @@ footer{
 
 <button type="button" class="plan p1"
   data-days="1"
-  data-price="120"
+  data-price="200"
   data-label="1 day"
   aria-pressed="false">
 
@@ -487,13 +459,14 @@ footer{
   </div>
 
   <div class="duration">1 <small>day</small></div>
-  <div class="price">₱120</div>
+  <div class="price">₱200</div>
   <div class="price-note">A quick pass to get started</div>
+  <div class="savings">Regular price</div>
 </button>
 
 <button type="button" class="plan p2"
   data-days="3"
-  data-price="300"
+  data-price="500"
   data-label="3 days"
   aria-pressed="false">
 
@@ -503,13 +476,14 @@ footer{
   </div>
 
   <div class="duration">3 <small>days</small></div>
-  <div class="price">₱300</div>
-  <div class="price-note">A little more time inside</div>
+  <div class="price">₱500</div>
+  <div class="price-note">Regular ₱600 · Save ₱100</div>
+  <div class="savings">SAVE 16.7%</div>
 </button>
 
 <button type="button" class="plan p3 best-plan"
   data-days="7"
-  data-price="650"
+  data-price="1000"
   data-label="7 days"
   aria-pressed="false">
 
@@ -521,30 +495,14 @@ footer{
   </div>
 
   <div class="duration">7 <small>days</small></div>
-  <div class="price">₱650</div>
-  <div class="price-note">One full week of access</div>
-  <div class="daily-price">Only ₱92.86 per day</div>
+  <div class="price">₱1,000</div>
+  <div class="price-note">Regular ₱1,400 · Save ₱400</div>
+  <div class="savings">SAVE 28.6%</div>
 </button>
 
 <button type="button" class="plan p4"
-  data-days="15"
-  data-price="1100"
-  data-label="15 days"
-  aria-pressed="false">
-
-  <div class="plan-top">
-    <span class="plan-name">Extended access</span>
-    <span class="dot"></span>
-  </div>
-
-  <div class="duration">15 <small>days</small></div>
-  <div class="price">₱1,100</div>
-  <div class="price-note">More time, fewer renewals</div>
-</button>
-
-<button type="button" class="plan p5"
   data-days="30"
-  data-price="1800"
+  data-price="2500"
   data-label="1 month"
   aria-pressed="false">
 
@@ -554,14 +512,15 @@ footer{
   </div>
 
   <div class="duration">1 <small>month</small></div>
-  <div class="price">₱1,800</div>
-  <div class="price-note">Exactly 30 days of access</div>
+  <div class="price">₱2,500</div>
+  <div class="price-note">Regular ₱6,000 · Save ₱3,500</div>
+  <div class="savings">SAVE 58.3%</div>
 </button>
 
-<button type="button" class="plan p6"
-  data-days="60"
-  data-price="2800"
-  data-label="2 months"
+<button type="button" class="plan p5"
+  data-days="90"
+  data-price="5000"
+  data-label="3 months"
   aria-pressed="false">
 
   <div class="plan-top">
@@ -569,9 +528,10 @@ footer{
     <span class="dot"></span>
   </div>
 
-  <div class="duration">2 <small>months</small></div>
-  <div class="price">₱2,800</div>
-  <div class="price-note">Exactly 60 days of access</div>
+  <div class="duration">3 <small>months</small></div>
+  <div class="price">₱5,000</div>
+  <div class="price-note">Regular ₱18,000 · Save ₱13,000</div>
+  <div class="savings">SAVE 72.2%</div>
 </button>
 
 </div>
@@ -760,7 +720,6 @@ continueButton.addEventListener("click", async () => {
     document.getElementById("notice-plan").textContent =
       selected.dataset.label;
 
-    // Supports the new PHP response and the previous USD response.
     const orderAmount =
       result.order.amount_php ?? result.order.price_php;
 
