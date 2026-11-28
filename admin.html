@@ -1438,6 +1438,7 @@ dialog::backdrop{
 
   <div class="dialog-actions">
 
+    <button class="btn btn-danger hidden" id="deleteDetailLicense" disabled>Delete License</button>
     <button class="btn btn-primary" id="closeLicenseDetails">
       Close
     </button>
@@ -1474,6 +1475,8 @@ dialog::backdrop{
 
   let currentKey = "";
   let detailKey = "";
+  let detailLicense = null;
+  let generatedLicenseId = null;
 
   let displayedSession = null;
   let signedInUser = null;
@@ -2318,21 +2321,12 @@ dialog::backdrop{
             ? device.slice(0,25) + "…"
             : device;
 
-        const action =
-          status !== "revoked"
-            ? `
-
-              <button
-                class="btn btn-danger btn-small"
-                data-revoke="${escapeHTML(license.id)}"
-                ${isBusy() || !dashboardReady
-                  ? "disabled"
-                  : ""}>
-                Revoke
-              </button>
-
-            `
-            : `<span class="muted">Disabled</span>`;
+        const disabled = isBusy() || !dashboardReady ? "disabled" : "";
+        const id = escapeHTML(license.id);
+        const action = `<div class="action-group">
+          ${status !== "revoked" ? `<button class="btn btn-danger btn-small" data-revoke="${id}" ${disabled}>Revoke</button>` : ""}
+          ${license.can_delete === true ? `<button class="btn btn-danger btn-small" data-delete-license="${id}" ${disabled}>Delete</button>` : `<span class="muted" title="${escapeHTML(license.delete_blocked_reason || "Deletion unavailable")}">${license.is_purchased ? "Protected" : "Delete unavailable"}</span>`}
+        </div>`;
 
         return `
 
@@ -2456,6 +2450,9 @@ dialog::backdrop{
 
     detailRequest++;
     detailKey = "";
+    detailLicense = null;
+    $("deleteDetailLicense").disabled = true;
+    $("deleteDetailLicense").classList.add("hidden");
 
     $("licenseDetailKey").textContent = "";
     $("licenseKeyNote").textContent = "";
@@ -2500,6 +2497,7 @@ dialog::backdrop{
     const fields = [
 
       ["License ID",license.id],
+      ["Deletion",license.can_delete === true ? "Allowed" : (license.delete_blocked_reason || "Protected")],
 
       [
         "Subscription Plan",
@@ -2641,6 +2639,9 @@ dialog::backdrop{
       }
 
       const license = data.license;
+      detailLicense = license;
+      $("deleteDetailLicense").classList.toggle("hidden", license.can_delete !== true);
+      $("deleteDetailLicense").disabled = license.can_delete !== true;
 
       renderLicenseDetailFields(license);
 
@@ -3811,6 +3812,7 @@ dialog::backdrop{
         }
 
         currentKey = key;
+        generatedLicenseId = data.license_id || null;
 
         $("generatedKey").textContent = key;
 
@@ -4014,6 +4016,45 @@ dialog::backdrop{
     }
   );
 
+  async function deleteLicense(license){
+    if(!signedInUser || !dashboardReady || isBusy() || !license || license.can_delete !== true) return;
+    if(!window.confirm(`Permanently delete license ${license.id}?\n\nPlan: ${license.plan_label || license.plan_days + " days"}\nStatus: ${actualStatus(license)}\n\nThe key will become invalid. This cannot be undone.`)) return;
+    const version = sessionVersion;
+    const id = license.id;
+    closeLicenseDetails();
+    revokeBusy = true;
+    updateControls();
+    try {
+      const data = await callAdmin("delete_license", {license_id:id, confirm_delete:true});
+      if(version !== sessionVersion) return;
+      if(data.success !== true || data.license_id !== id || data.status !== "deleted") throw new Error("License deletion was not confirmed.");
+      licenses = licenses.filter(item => item.id !== id);
+      if(generatedLicenseId === id){
+        currentKey = "";
+        generatedLicenseId = null;
+        $("generatedKey").textContent = "";
+        $("keyBox").classList.add("hidden");
+        clearMessage($("generatorMessage"));
+      }
+      renderStats();
+      const refreshed = await loadDashboard();
+      if(version !== sessionVersion) return;
+      showMessage($("globalMessage"), "License deleted successfully." + (refreshed ? "" : " Refresh the dashboard manually."), refreshed ? "success" : "warning");
+    } catch(err){
+      if(version !== sessionVersion) return;
+      await loadDashboard();
+      if(version !== sessionVersion) return;
+      showMessage($("globalMessage"), (err.message || "Could not delete license.") + " Check the refreshed records before retrying.");
+    } finally {
+      if(version === sessionVersion){ revokeBusy = false; updateControls(); }
+    }
+  }
+  $("licenseRows").addEventListener("click", event => {
+    const btn = event.target.closest("[data-delete-license]");
+    if(btn && !btn.disabled) deleteLicense(licenses.find(item => item.id === btn.dataset.deleteLicense));
+  });
+  $("deleteDetailLicense").addEventListener("click", () => deleteLicense(detailLicense));
+
   /* ========================================
      SESSION MANAGEMENT
   ======================================== */
@@ -4085,6 +4126,7 @@ dialog::backdrop{
   - License email retry
   - License generation
   - License revocation
+  - License deletion with server eligibility and confirmation
   - Clickable license IDs
   - Original license key retrieval
   - License details popup
