@@ -665,7 +665,7 @@ footer{
     font-size:9px;
   }
 }
-</style>
+.order-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.order-actions button{flex:1;min-width:130px;padding:12px;border:1px solid #444;background:#171719;color:#eee;border-radius:8px;cursor:pointer}.order-actions button:disabled{opacity:.45;cursor:not-allowed}.order-actions .cancel{color:#ffb4b4;border-color:#713838}#order-feedback{white-space:pre-wrap;margin:12px 0;color:#bbb;font-size:13px}#order-history{margin:18px 0}#order-history button{width:100%;text-align:left;margin:5px 0;padding:10px;background:#171719;color:#eee;border:1px solid #444;border-radius:8px} </style>
 </head>
 
 <body>
@@ -888,6 +888,8 @@ footer{
 
 </div>
 
+<div id="order-feedback" role="status"></div>
+<div id="order-actions" class="order-actions" hidden></div>
 <!-- QR PAYMENT -->
 
 <div class="payment" id="payment-section">
@@ -1074,6 +1076,7 @@ footer{
 
 </div>
 
+<div id="order-history"></div>
 </section>
 
 </main>
@@ -1191,9 +1194,9 @@ async function callFunction(name,body){
   }
 
   if(!response.ok || !result.success){
-    throw new Error(
-      result.error || "The request could not be completed."
-    );
+    const err = new Error(result.error || "The request could not be completed.");
+    err.code = result.code;
+    throw err;
   }
 
   return result;
@@ -1331,12 +1334,14 @@ payButton.addEventListener("click",async () => {
       amount:serverAmount,
       qr:chosenPlan.qr,
       expiresAt:result.order.expires_at || null,
-      submitted:false
+      submitted:false, status:"awaiting_payment", emailMessage:result.email_message || "Use the QR on this page."
     };
 
     saveOrder();
 
     showPayment();
+    renderActions();
+    $("order-feedback").textContent = activeOrder.emailMessage;
 
   }catch(error){
 
@@ -1355,6 +1360,8 @@ payButton.addEventListener("click",async () => {
   }finally{
 
     busy = false;
+    if(activeOrder?.status === "awaiting_payment" && qrReady) submitButton.disabled = false;
+    renderActions();
 
   }
 
@@ -1386,6 +1393,7 @@ function showPayment(){
   checkout.classList.add("show");
 
   checkoutForm.hidden = true;
+  successPanel.classList.remove("show");
 
   cards.forEach(card => {
 
@@ -1438,7 +1446,7 @@ function showPayment(){
 
     downloadLink.hidden = false;
 
-    submitButton.disabled = false;
+    submitButton.disabled = busy || !activeOrder || activeOrder.status !== "awaiting_payment";
 
     clearError("payment-error");
 
@@ -1477,7 +1485,7 @@ function showPayment(){
 
 submitButton.addEventListener("click",async () => {
 
-  if(busy || !activeOrder || !qrReady){
+  if(busy || !activeOrder || !qrReady || activeOrder.status !== "awaiting_payment"){
     return;
   }
 
@@ -1549,12 +1557,14 @@ submitButton.addEventListener("click",async () => {
     }
 
     activeOrder.submitted = true;
+    activeOrder.status = "awaiting_verification";
     activeOrder.reference = reference;
     activeOrder.method = method;
 
     saveOrder();
 
     showSuccess();
+    renderActions();
 
   }catch(error){
 
@@ -1573,6 +1583,7 @@ submitButton.addEventListener("click",async () => {
   }finally{
 
     busy = false;
+    renderActions();
 
   }
 
@@ -1611,8 +1622,15 @@ function showSuccess(){
   $("success-email").textContent =
     activeOrder.email;
 
-  $("success-reference").textContent =
-    activeOrder.reference;
+  $("success-reference").textContent = activeOrder.reference || "—";
+  const status = activeOrder.status || "awaiting_verification";
+  const titles = {awaiting_verification:"Payment Submitted",paid:"Payment Approved",rejected:"Payment Rejected",expired:"Order Expired",cancelled:"Order Cancelled",missing:"Order Unavailable",unknown:"Order Status Unavailable"};
+  successPanel.querySelector("h2").textContent = titles[status] || "Order Status";
+  successPanel.querySelector(".pending-status").textContent = status.replaceAll("_"," ").toUpperCase();
+  successPanel.querySelector(".success-icon").textContent = status === "paid" || status === "awaiting_verification" ? "✓" : "!";
+  const paragraphs = successPanel.querySelectorAll(":scope > p");
+  paragraphs[0].textContent = activeOrder.message || "Your payment reference is awaiting manual verification.";
+  paragraphs[1].textContent = "If you have already paid, do not pay again. Contact support if needed.";
 
   successPanel.classList.add("show");
 
@@ -1625,54 +1643,15 @@ function showSuccess(){
 
 /* RESTORE ORDER AFTER PAGE REFRESH */
 
-function restoreOrder(){
-
-  try{
-
-    const saved = sessionStorage.getItem(
-      "darkcorner_active_order"
-    );
-
-    if(!saved){
-      return;
-    }
-
-    const order = JSON.parse(saved);
-
-    const matchingPlan = cards.find(card =>
-      Number(card.dataset.days) === order.days &&
-      Number(card.dataset.price) === order.amount
-    );
-
-    if(!order.id ||
-       !order.token ||
-       !matchingPlan){
-
-      return;
-    }
-
-    order.qr = matchingPlan.dataset.qr;
-    order.label = matchingPlan.dataset.label;
-
-    activeOrder = order;
-
-    if(activeOrder.submitted){
-
-      showSuccess();
-
-    }else{
-
-      showPayment();
-
-    }
-
-  }catch(error){
-
-    console.warn("Unable to restore previous order.");
-
-  }
-
-}
+const HISTORY_KEY = "darkcorner_order_history";
+function historyOrders(){try{return JSON.parse(sessionStorage.getItem(HISTORY_KEY)||"[]").filter(o=>o.id&&o.token);}catch{return [];}}
+function archiveOrder(){if(!activeOrder)return;try{const list=historyOrders().filter(o=>o.id!==activeOrder.id);list.unshift(activeOrder);sessionStorage.setItem(HISTORY_KEY,JSON.stringify(list));}catch{throw new Error("Unable to save previous order. Keep your order ID and contact support.");}}
+function renderHistory(){const panel=$("order-history");panel.replaceChildren();const list=historyOrders();if(!list.length)return;const title=document.createElement("p");title.textContent="Previous orders in this browser tab";panel.append(title);for(const o of list){const b=document.createElement("button");b.type="button";b.textContent=`${o.label} · ${peso(o.amount)} · ${o.id}`;b.disabled=!!activeOrder||busy;b.onclick=()=>{activeOrder=o;saveOrder();refreshStatus();};panel.append(b);}}
+function resetCheckout(){archiveOrder();activeOrder=null;sessionStorage.removeItem("darkcorner_active_order");selected=null;qrReady=false;$("payment-qr").onload=null;$("payment-qr").onerror=null;$("payment-qr").removeAttribute("src");paymentSection.classList.remove("show");successPanel.classList.remove("show");checkoutForm.hidden=false;cards.forEach(c=>{c.disabled=false;c.classList.remove("selected");c.setAttribute("aria-pressed","false");});emailInput.disabled=false;payButton.disabled=false;payButton.textContent="PAY NOW";referenceInput.value="";referenceInput.disabled=false;$("payment-method").disabled=false;submitButton.textContent="SUBMIT PAYMENT";$("summary-plan").textContent="Select a subscription";$("summary-price").textContent="—";$("order-feedback").textContent="Select your preferred subscription.";clearError("payment-error");clearError("checkout-error");renderActions();cards[0].scrollIntoView({behavior:"smooth",block:"center"});}
+function renderActions(){const panel=$("order-actions");panel.replaceChildren();panel.hidden=!activeOrder;panel.style.display=activeOrder?"flex":"none";function add(label,fn,cls=""){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=cls;b.disabled=busy;b.onclick=fn;panel.append(b);}if(activeOrder){add("Check Payment Status",refreshStatus);if(activeOrder.status==="awaiting_payment"){add("Change Plan",cancelOrder);add("Cancel Order",cancelOrder,"cancel");}else if(["awaiting_verification","paid","rejected","expired","cancelled","missing"].includes(activeOrder.status)){add("Create Another Order",()=>{if(busy)return;if(!confirm("Start another order? Do not pay twice for the same purchase. Your previous order will remain in this tab's history."))return;try{resetCheckout();}catch(e){$("order-feedback").textContent=e.message;}});}}renderHistory();}
+async function refreshStatus(){if(busy||!activeOrder)return;busy=true;cards.forEach(c=>c.disabled=true);submitButton.disabled=true;renderActions();$("order-feedback").textContent="Checking order status…";try{const r=await callFunction("order-status",{order_id:activeOrder.id,access_token:activeOrder.token});if(r.order.id!==activeOrder.id||Number(r.order.amount_php)!==activeOrder.amount||Number(r.order.plan_days)!==activeOrder.days)throw new Error("Order details changed. Contact support before paying.");activeOrder.status=r.payment_status;activeOrder.message=r.message;activeOrder.reference=r.order.payment_reference;activeOrder.expiresAt=r.order.expires_at;activeOrder.submitted=!!r.order.payment_submitted_at;saveOrder();if(r.can_submit_payment===true&&r.payment_status==="awaiting_payment"){referenceInput.disabled=false;$("payment-method").disabled=false;submitButton.textContent="SUBMIT PAYMENT";showPayment();}else{if(activeOrder.status==="awaiting_payment")activeOrder.status="unknown";showSuccess();}$("order-feedback").textContent=r.message+(activeOrder.status==="awaiting_payment"&&activeOrder.emailMessage?"\n"+activeOrder.emailMessage:"");}catch(e){activeOrder.status=e.code==="ORDER_NOT_FOUND"?"missing":"unknown";activeOrder.message=e.message;showSuccess();$("order-feedback").textContent=e.message+" If you paid, contact support before paying again.";}finally{busy=false;if(activeOrder.status==="awaiting_payment"&&qrReady)submitButton.disabled=false;renderActions();}}
+async function cancelOrder(){if(busy||!activeOrder||activeOrder.status!=="awaiting_payment")return;if(!confirm("Cancel this order and choose another plan? Confirm ONLY if you have NOT paid. An emailed QR cannot be invalidated."))return;busy=true;submitButton.disabled=true;renderActions();try{const r=await callFunction("cancel-order",{order_id:activeOrder.id,access_token:activeOrder.token,confirm_cancel:true});if(r.order_id!==activeOrder.id||!["cancelled","expired"].includes(r.payment_status))throw new Error("Cancellation could not be confirmed.");activeOrder.status=r.payment_status;saveOrder();resetCheckout();}catch(e){$("order-feedback").textContent=e.message;}finally{busy=false;renderActions();if(activeOrder)refreshStatus();}}
+function restoreOrder(){try{const order=JSON.parse(sessionStorage.getItem("darkcorner_active_order")||"null");if(!order){renderActions();return;}const matchingPlan=cards.find(c=>Number(c.dataset.days)===order.days&&Number(c.dataset.price)===order.amount);if(!order.id||!order.token||!matchingPlan){$("order-feedback").textContent="Saved order details are invalid. Contact support if you paid.";checkout.classList.add("show");return;}activeOrder=order;activeOrder.qr=matchingPlan.dataset.qr;activeOrder.label=matchingPlan.dataset.label;activeOrder.status="unknown";checkout.classList.add("show");checkoutForm.hidden=true;refreshStatus();}catch(e){console.warn("Unable to restore order.");}}
 
 $("year").textContent =
   new Date().getFullYear();
