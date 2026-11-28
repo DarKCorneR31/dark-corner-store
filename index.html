@@ -7,468 +7,513 @@
 <title>Dark Corner — Get Access</title>
 
 <style>
-:root{
-  color-scheme:dark;
-  --bg:#050505;
-  --panel:#0d0d0f;
-  --line:#252528;
-  --muted:#a1a1aa;
-  --white:#f5f5f5;
-  --gold:#e8bd64;
+:root {
+  color-scheme: dark;
+  --bg: #050505;
+  --panel: #0d0d0f;
+  --line: #252528;
+  --muted: #a1a1aa;
+  --white: #f5f5f5;
+  --gold: #e8bd64;
 }
 
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+* {
+  box-sizing: border-box;
 }
 
-.page{
-  width:min(1040px,calc(100% - 36px));
-  margin:auto
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-header{
-  height:78px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #191919
+.page {
+  width: min(1040px, calc(100% - 36px));
+  margin: auto;
 }
 
-.brand{
-  font-size:14px;
-  font-weight:800;
-  letter-spacing:.24em
+header {
+  height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #191919;
 }
 
-.status{
-  font-size:10px;
-  color:#a3a3a3;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  border:1px solid #303033;
-  padding:8px 11px;
-  border-radius:99px
+.brand {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: .24em;
 }
 
-.hero{
-  text-align:center;
-  padding:76px 12px 48px
+.status {
+  font-size: 10px;
+  color: #a3a3a3;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  border: 1px solid #303033;
+  padding: 8px 11px;
+  border-radius: 99px;
 }
 
-.eyebrow{
-  font-size:10px;
-  letter-spacing:.32em;
-  color:#888;
-  text-transform:uppercase
+.hero {
+  text-align: center;
+  padding: 76px 12px 48px;
 }
 
-h1{
-  font-size:clamp(38px,7vw,70px);
-  line-height:.98;
-  letter-spacing:-.065em;
-  margin:20px 0 16px;
-  font-weight:850
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .32em;
+  color: #888;
+  text-transform: uppercase;
 }
 
-.hero p{
-  max-width:570px;
-  margin:0 auto;
-  color:#a1a1aa;
-  line-height:1.75;
-  font-size:14px
+h1 {
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  margin: 20px 0 16px;
+  font-weight: 850;
 }
 
-.rule{
-  width:44px;
-  height:2px;
-  background:#eee;
-  margin:28px auto 0
+.hero p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: #a1a1aa;
+  line-height: 1.75;
+  font-size: 14px;
 }
 
-.section-head{
-  display:flex;
-  align-items:end;
-  justify-content:space-between;
-  gap:16px;
-  margin:12px 0 18px
+.rule {
+  width: 44px;
+  height: 2px;
+  background: #eee;
+  margin: 28px auto 0;
 }
 
-.section-head h2{
-  font-size:19px;
-  letter-spacing:-.03em;
-  margin:0
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 12px 0 18px;
 }
 
-.section-head span{
-  font-size:11px;
-  color:#777
+.section-head h2 {
+  font-size: 19px;
+  letter-spacing: -.03em;
+  margin: 0;
 }
 
-/* PLAN GRID */
+.section-head span {
+  font-size: 11px;
+  color: #777;
+}
 
-.plans{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:16px;
-  align-items:stretch
+/* PLAN LAYOUT: 3 TOP, 2 CENTERED BELOW */
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.plan {
+  grid-column: span 2;
+}
+
+/* Center the two bottom cards */
+.plan:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.plan:nth-child(5) {
+  grid-column: 4 / span 2;
 }
 
 /* UNIFORM PLAN CARDS */
 
-.plan{
-  --accent:#9ca3af;
-  --tint:#15171a;
+.plan {
+  --accent: #9ca3af;
+  --tint: #15171a;
 
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 
-  text-align:left;
-  background:var(--panel);
-  border:1px solid #29292d;
-  border-radius:13px;
-  padding:22px;
+  text-align: left;
+  background: var(--panel);
+  border: 1px solid #29292d;
+  border-radius: 13px;
+  padding: 22px;
 
-  min-height:245px;
-  height:100%;
+  min-height: 245px;
+  height: 100%;
 
-  color:white;
-  cursor:pointer;
+  color: white;
+  cursor: pointer;
+  transition: border-color .18s, transform .18s, background .18s, box-shadow .18s;
 
-  transition:border-color .18s,transform .18s,background .18s,box-shadow .18s;
-
-  width:100%;
-  font:inherit
+  width: 100%;
+  font: inherit;
 }
 
-.plan:hover{
-  transform:translateY(-2px);
-  border-color:var(--accent)
+.plan:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
 }
 
-.plan.selected{
-  border:1.5px solid var(--accent);
-  background:linear-gradient(0deg,var(--tint),#0d0d0f 70%)
+.plan.selected {
+  border: 1.5px solid var(--accent);
+  background: linear-gradient(0deg, var(--tint), #0d0d0f 70%);
 }
 
-.plan:focus-visible{
-  outline:2px solid white;
-  outline-offset:3px
+.plan:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
 }
 
-.plan-top{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  width:100%;
-  min-height:17px
+.plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 17px;
 }
 
-.plan-name{
-  font-size:11px;
-  letter-spacing:.15em;
-  text-transform:uppercase;
-  color:var(--accent);
-  font-weight:750
+.plan-name {
+  font-size: 11px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 750;
 }
 
-.dot{
-  height:17px;
-  width:17px;
-  flex-shrink:0;
-  border:1px solid #555;
-  border-radius:50%;
-  display:grid;
-  place-items:center
+.dot {
+  height: 17px;
+  width: 17px;
+  flex-shrink: 0;
+  border: 1px solid #555;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
 }
 
-.selected .dot{
-  border-color:var(--accent)
+.selected .dot {
+  border-color: var(--accent);
 }
 
-.selected .dot:after{
-  content:"";
-  height:7px;
-  width:7px;
-  border-radius:50%;
-  background:var(--accent)
+.selected .dot:after {
+  content: "";
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.duration{
-  font-size:30px;
-  font-weight:800;
-  letter-spacing:-.05em;
-  margin:22px 0 2px
+.duration {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -.05em;
+  margin: 22px 0 2px;
 }
 
-.duration small{
-  font-size:13px;
-  color:#888;
-  font-weight:500;
-  letter-spacing:0
+.duration small {
+  font-size: 13px;
+  color: #888;
+  font-weight: 500;
+  letter-spacing: 0;
 }
 
-.price{
-  font-size:19px;
-  font-weight:750;
-  margin-top:12px
+.price {
+  font-size: 19px;
+  font-weight: 750;
+  margin-top: 12px;
 }
 
-.price-note{
-  font-size:10px;
-  color:#777;
-  margin-top:6px;
-  min-height:15px;
-  line-height:1.5
+.price-note {
+  font-size: 10px;
+  color: #777;
+  margin-top: 6px;
+  min-height: 15px;
+  line-height: 1.5;
 }
 
-.savings{
-  display:inline-block;
-  margin-top:auto;
-  padding:6px 9px;
-  border:1px solid rgba(74,222,128,.25);
-  border-radius:5px;
-  color:#4ade80;
-  background:rgba(74,222,128,.07);
-  font-size:10px;
-  font-weight:750;
-  letter-spacing:.03em
+.savings {
+  display: inline-block;
+  margin-top: auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(74, 222, 128, .25);
+  border-radius: 5px;
+  color: #4ade80;
+  background: rgba(74, 222, 128, .07);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .03em;
 }
 
 /* PLAN COLORS */
 
-.p1{--accent:#a1a1aa;--tint:#171719}
-.p2{--accent:#38bdf8;--tint:#0b1b22}
-.p3{--accent:#e8bd64;--tint:#211a0d}
-.p4{--accent:#f5b942;--tint:#211a0d}
-.p5{--accent:#4ade80;--tint:#0c2014}
+.p1 {
+  --accent: #a1a1aa;
+  --tint: #171719;
+}
+
+.p2 {
+  --accent: #38bdf8;
+  --tint: #0b1b22;
+}
+
+.p3 {
+  --accent: #e8bd64;
+  --tint: #211a0d;
+}
+
+.p4 {
+  --accent: #f5b942;
+  --tint: #211a0d;
+}
+
+.p5 {
+  --accent: #4ade80;
+  --tint: #0c2014;
+}
 
 /* MOST POPULAR */
 
-.plan.best-plan{
-  border:1.5px solid #b88b35;
+.plan.best-plan {
+  border: 1.5px solid #b88b35;
   background:
-    radial-gradient(ellipse at top,rgba(232,189,100,.13),transparent 68%),
+    radial-gradient(ellipse at top, rgba(232, 189, 100, .13), transparent 68%),
     #100e0a;
-  box-shadow:0 0 20px rgba(232,189,100,.09);
-  transform:translateY(-3px)
+  box-shadow: 0 0 20px rgba(232, 189, 100, .09);
 }
 
-.plan.best-plan:hover{
-  border-color:#ffe09a;
-  box-shadow:0 0 26px rgba(232,189,100,.18);
-  transform:translateY(-5px)
+.plan.best-plan:hover {
+  border-color: #ffe09a;
+  box-shadow: 0 0 26px rgba(232, 189, 100, .18);
 }
 
-.popular-badge{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
+.popular-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 
-  background:linear-gradient(135deg,#f4d58f,#c9973d);
-  color:#171008;
+  background: linear-gradient(135deg, #f4d58f, #c9973d);
+  color: #171008;
 
-  padding:6px 10px;
-  border-radius:5px;
+  padding: 6px 10px;
+  border-radius: 5px;
 
-  font-size:9px;
-  font-weight:900;
-  letter-spacing:.12em;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .12em;
 
-  margin-bottom:13px;
-  min-height:25px
+  margin-bottom: 13px;
+  min-height: 25px;
+}
+
+/* ALIGN CONTENT BELOW THE POPULAR BADGE */
+
+.plan:not(.best-plan)::before {
+  content: "";
+  display: block;
+  height: 38px;
+  flex-shrink: 0;
 }
 
 /* CHECKOUT */
 
-.checkout{
-  margin:22px 0 0;
-  border:1px solid #29292d;
-  border-radius:14px;
-  padding:22px;
-  background:#0b0b0c;
-  display:none
+.checkout {
+  margin: 22px 0 0;
+  border: 1px solid #29292d;
+  border-radius: 14px;
+  padding: 22px;
+  background: #0b0b0c;
+  display: none;
 }
 
-.checkout.show{
-  display:block
+.checkout.show {
+  display: block;
 }
 
-.checkout h3{
-  margin:0 0 5px;
-  font-size:18px
+.checkout h3 {
+  margin: 0 0 5px;
+  font-size: 18px;
 }
 
-.checkout .muted{
-  color:#888;
-  font-size:12px;
-  line-height:1.6
+.checkout .muted {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.6;
 }
 
-.summary{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  padding:15px 0;
-  border-top:1px solid #242427;
-  border-bottom:1px solid #242427;
-  margin:17px 0
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 0;
+  border-top: 1px solid #242427;
+  border-bottom: 1px solid #242427;
+  margin: 17px 0;
 }
 
-.summary strong{
-  font-size:20px;
-  white-space:nowrap
+.summary strong {
+  font-size: 20px;
+  white-space: nowrap;
 }
 
-.email-label{
-  display:block;
-  font-size:11px;
-  color:#bbb;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  margin:18px 0 9px
+.email-label {
+  display: block;
+  font-size: 11px;
+  color: #bbb;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin: 18px 0 9px;
 }
 
-.email-input{
-  width:100%;
-  padding:15px 14px;
-  border:1px solid #343438;
-  border-radius:8px;
-  background:#111;
-  color:#fff;
-  font-size:14px;
-  outline:none
+.email-input {
+  width: 100%;
+  padding: 15px 14px;
+  border: 1px solid #343438;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
 }
 
-.email-input:focus{
-  border-color:#aaa
+.email-input:focus {
+  border-color: #aaa;
 }
 
-.email-input::placeholder{
-  color:#666
+.email-input::placeholder {
+  color: #666;
 }
 
-.email-help{
-  font-size:11px;
-  color:#777;
-  margin-top:8px;
-  line-height:1.6
+.email-help {
+  font-size: 11px;
+  color: #777;
+  margin-top: 8px;
+  line-height: 1.6;
 }
 
-.paybutton{
-  width:100%;
-  border:1px solid #eee;
-  background:#f5f5f5;
-  color:#080808;
-  padding:15px 18px;
-  border-radius:8px;
-  font-weight:800;
-  font-size:12px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  cursor:pointer;
-  margin-top:18px
+.paybutton {
+  width: 100%;
+  border: 1px solid #eee;
+  background: #f5f5f5;
+  color: #080808;
+  padding: 15px 18px;
+  border-radius: 8px;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 18px;
 }
 
-.paybutton:hover{
-  background:#d9d9d9
+.paybutton:hover {
+  background: #d9d9d9;
 }
 
-.paybutton:disabled{
-  opacity:.55;
-  cursor:not-allowed
+.paybutton:disabled {
+  opacity: .55;
+  cursor: not-allowed;
 }
 
-.notice{
-  display:none;
-  margin-top:16px;
-  padding:16px;
-  border:1px solid #343434;
-  border-radius:9px;
-  background:#111
+.notice {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #343434;
+  border-radius: 9px;
+  background: #111;
 }
 
-.notice.show{
-  display:block
+.notice.show {
+  display: block;
 }
 
-.notice strong{
-  font-size:12px
+.notice strong {
+  font-size: 12px;
 }
 
-.notice p{
-  color:#aaa;
-  font-size:12px;
-  line-height:1.6;
-  margin:7px 0 0
+.notice p {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 7px 0 0;
 }
 
-.order-id{
-  overflow-wrap:anywhere;
-  color:#eee!important;
-  padding:10px;
-  background:#191919;
-  border-radius:6px
+.order-id {
+  overflow-wrap: anywhere;
+  color: #eee !important;
+  padding: 10px;
+  background: #191919;
+  border-radius: 6px;
 }
 
-footer{
-  text-align:center;
-  padding:42px 0 28px;
-  color:#555;
-  font-size:10px;
-  letter-spacing:.08em
+footer {
+  text-align: center;
+  padding: 42px 0 28px;
+  color: #555;
+  font-size: 10px;
+  letter-spacing: .08em;
 }
 
 /* TABLET */
 
-@media(max-width:760px){
-  .plans{
-    grid-template-columns:repeat(2,minmax(0,1fr))
+@media (max-width: 760px) {
+  .plans {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .plan,
+  .plan:nth-child(4),
+  .plan:nth-child(5) {
+    grid-column: span 1;
   }
 }
 
 /* MOBILE */
 
-@media(max-width:560px){
-  .hero{
-    padding:58px 4px 38px
+@media (max-width: 560px) {
+  .hero {
+    padding: 58px 4px 38px;
   }
 
-  .plans{
-    grid-template-columns:1fr;
-    gap:12px
+  .plans {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .section-head{
-    align-items:start;
-    flex-direction:column
+  .plan,
+  .plan:nth-child(4),
+  .plan:nth-child(5) {
+    grid-column: span 1;
   }
 
-  .plan{
-    min-height:210px
+  .section-head {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
-  .plan.best-plan{
-    transform:none
-  }
-
-  .plan.best-plan:hover{
-    transform:translateY(-2px)
+  .plan {
+    min-height: 210px;
   }
 }
 </style>
 </head>
 
 <body>
+
 <div class="page">
 
 <header>
@@ -493,171 +538,168 @@ footer{
 
 <section aria-labelledby="plans-title">
 
-<div class="section-head">
-  <h2 id="plans-title">Choose your access</h2>
-  <span>All prices displayed in PHP (₱)</span>
-</div>
-
-<div class="plans" id="plans">
-
-<!-- 1 DAY -->
-
-<button type="button" class="plan p1"
-  data-days="1"
-  data-price="200"
-  data-label="1 day"
-  aria-pressed="false">
-
-  <div class="plan-top">
-    <span class="plan-name">Starter access</span>
-    <span class="dot"></span>
+  <div class="section-head">
+    <h2 id="plans-title">Choose your access</h2>
+    <span>All prices displayed in PHP (₱)</span>
   </div>
 
-  <div class="duration">1 <small>day</small></div>
-  <div class="price">₱200</div>
-  <div class="price-note">A quick pass to get started</div>
-  <div class="savings">REGULAR PRICE</div>
-</button>
+  <div class="plans" id="plans">
 
-<!-- 3 DAYS -->
+    <!-- 1 DAY -->
+    <button type="button" class="plan p1"
+      data-days="1"
+      data-price="200"
+      data-label="1 day"
+      aria-pressed="false">
 
-<button type="button" class="plan p2"
-  data-days="3"
-  data-price="500"
-  data-label="3 days"
-  aria-pressed="false">
+      <div class="plan-top">
+        <span class="plan-name">Starter access</span>
+        <span class="dot"></span>
+      </div>
 
-  <div class="plan-top">
-    <span class="plan-name">Short access</span>
-    <span class="dot"></span>
+      <div class="duration">1 <small>day</small></div>
+      <div class="price">₱200</div>
+      <div class="price-note">A quick pass to get started</div>
+      <div class="savings">REGULAR PRICE</div>
+    </button>
+
+    <!-- 3 DAYS -->
+    <button type="button" class="plan p2"
+      data-days="3"
+      data-price="500"
+      data-label="3 days"
+      aria-pressed="false">
+
+      <div class="plan-top">
+        <span class="plan-name">Short access</span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="duration">3 <small>days</small></div>
+      <div class="price">₱500</div>
+      <div class="price-note">Regular ₱600 · Save ₱100</div>
+      <div class="savings">SAVE 16.7%</div>
+    </button>
+
+    <!-- 7 DAYS -->
+    <button type="button" class="plan p3 best-plan"
+      data-days="7"
+      data-price="1000"
+      data-label="7 days"
+      aria-pressed="false">
+
+      <div class="popular-badge">★ MOST POPULAR</div>
+
+      <div class="plan-top">
+        <span class="plan-name">Weekly access</span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="duration">7 <small>days</small></div>
+      <div class="price">₱1,000</div>
+      <div class="price-note">Regular ₱1,400 · Save ₱400</div>
+      <div class="savings">SAVE 28.6%</div>
+    </button>
+
+    <!-- 1 MONTH -->
+    <button type="button" class="plan p4"
+      data-days="30"
+      data-price="2500"
+      data-label="1 month"
+      aria-pressed="false">
+
+      <div class="plan-top">
+        <span class="plan-name">Monthly access</span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="duration">1 <small>month</small></div>
+      <div class="price">₱2,500</div>
+      <div class="price-note">Regular ₱6,000 · Save ₱3,500</div>
+      <div class="savings">SAVE 58.3%</div>
+    </button>
+
+    <!-- 3 MONTHS -->
+    <button type="button" class="plan p5"
+      data-days="90"
+      data-price="5000"
+      data-label="3 months"
+      aria-pressed="false">
+
+      <div class="plan-top">
+        <span class="plan-name">Premium access</span>
+        <span class="dot"></span>
+      </div>
+
+      <div class="duration">3 <small>months</small></div>
+      <div class="price">₱5,000</div>
+      <div class="price-note">Regular ₱18,000 · Save ₱13,000</div>
+      <div class="savings">SAVE 72.2%</div>
+    </button>
+
   </div>
-
-  <div class="duration">3 <small>days</small></div>
-  <div class="price">₱500</div>
-  <div class="price-note">Regular ₱600 · Save ₱100</div>
-  <div class="savings">SAVE 16.7%</div>
-</button>
-
-<!-- 7 DAYS -->
-
-<button type="button" class="plan p3 best-plan"
-  data-days="7"
-  data-price="1000"
-  data-label="7 days"
-  aria-pressed="false">
-
-  <div class="popular-badge">★ MOST POPULAR</div>
-
-  <div class="plan-top">
-    <span class="plan-name">Weekly access</span>
-    <span class="dot"></span>
-  </div>
-
-  <div class="duration">7 <small>days</small></div>
-  <div class="price">₱1,000</div>
-  <div class="price-note">Regular ₱1,400 · Save ₱400</div>
-  <div class="savings">SAVE 28.6%</div>
-</button>
-
-<!-- 1 MONTH -->
-
-<button type="button" class="plan p4"
-  data-days="30"
-  data-price="2500"
-  data-label="1 month"
-  aria-pressed="false">
-
-  <div class="plan-top">
-    <span class="plan-name">Monthly access</span>
-    <span class="dot"></span>
-  </div>
-
-  <div class="duration">1 <small>month</small></div>
-  <div class="price">₱2,500</div>
-  <div class="price-note">Regular ₱6,000 · Save ₱3,500</div>
-  <div class="savings">SAVE 58.3%</div>
-</button>
-
-<!-- 3 MONTHS -->
-
-<button type="button" class="plan p5"
-  data-days="90"
-  data-price="5000"
-  data-label="3 months"
-  aria-pressed="false">
-
-  <div class="plan-top">
-    <span class="plan-name">Premium access</span>
-    <span class="dot"></span>
-  </div>
-
-  <div class="duration">3 <small>months</small></div>
-  <div class="price">₱5,000</div>
-  <div class="price-note">Regular ₱18,000 · Save ₱13,000</div>
-  <div class="savings">SAVE 72.2%</div>
-</button>
-
-</div>
 </section>
 
 <section class="checkout" id="checkout" aria-live="polite">
 
-<h3>Your order</h3>
+  <h3>Your order</h3>
 
-<div class="muted">
-  Review your selected subscription before continuing.
-</div>
-
-<div class="summary">
-  <div>
-    <div id="summary-plan">Select a plan</div>
-    <div class="muted">Dark Corner subscription</div>
+  <div class="muted">
+    Review your selected subscription before continuing.
   </div>
 
-  <strong id="summary-price">—</strong>
-</div>
+  <div class="summary">
+    <div>
+      <div id="summary-plan">Select a plan</div>
+      <div class="muted">Dark Corner subscription</div>
+    </div>
 
-<label class="email-label" for="customer-email">
-  Email address for your license key
-</label>
+    <strong id="summary-price">—</strong>
+  </div>
 
-<input
-  class="email-input"
-  id="customer-email"
-  type="email"
-  placeholder="example@gmail.com"
-  autocomplete="email"
-  maxlength="254"
-  required
->
+  <label class="email-label" for="customer-email">
+    Email address for your license key
+  </label>
 
-<div class="email-help">
-  Your license key will be sent to this email after your payment is verified.
-</div>
+  <input
+    class="email-input"
+    id="customer-email"
+    type="email"
+    placeholder="example@gmail.com"
+    autocomplete="email"
+    maxlength="254"
+    required
+  >
 
-<button type="button" class="paybutton" id="continue">CONTINUE</button>
+  <div class="email-help">
+    Your license key will be sent to this email after your payment is verified.
+  </div>
 
-<div class="notice" id="test-notice">
+  <button type="button" class="paybutton" id="continue">
+    CONTINUE
+  </button>
 
-  <strong>ORDER CREATED SUCCESSFULLY</strong>
+  <div class="notice" id="test-notice">
 
-  <p>Your subscription order has been recorded.</p>
+    <strong>ORDER CREATED SUCCESSFULLY</strong>
 
-  <p>Order reference:</p>
-  <p class="order-id" id="order-reference"></p>
+    <p>Your subscription order has been recorded.</p>
 
-  <p>Plan: <span id="notice-plan"></span></p>
-  <p>Price: <span id="notice-price"></span></p>
-  <p>Status: AWAITING PAYMENT</p>
+    <p>Order reference:</p>
+    <p class="order-id" id="order-reference"></p>
 
-  <p>Email for license delivery: <span id="notice-email"></span></p>
+    <p>Plan: <span id="notice-plan"></span></p>
+    <p>Price: <span id="notice-price"></span></p>
+    <p>Status: AWAITING PAYMENT</p>
 
-  <p>
-    Your order is pending. Your license will only be issued after payment
-    has been verified by DARK CORNER.
-  </p>
+    <p>Email for license delivery: <span id="notice-email"></span></p>
 
-</div>
+    <p>
+      Your order is pending. Your license will only be issued after payment
+      has been verified by DARK CORNER.
+    </p>
+
+  </div>
 </section>
 
 </main>
@@ -715,8 +757,8 @@ cards.forEach(card => {
     continueButton.textContent = "CONTINUE";
 
     checkout.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
+      behavior: "smooth",
+      block: "nearest"
     });
   });
 });
@@ -749,15 +791,15 @@ continueButton.addEventListener("click", async () => {
     const response = await fetch(
       `${SUPABASE_URL}/functions/v1/create-order`,
       {
-        method:"POST",
-        headers:{
-          "Content-Type":"application/json",
-          "apikey":SUPABASE_PUBLISHABLE_KEY,
-          "Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
         },
-        body:JSON.stringify({
-          plan_days:Number(selected.dataset.days),
-          customer_email:customerEmail
+        body: JSON.stringify({
+          plan_days: Number(selected.dataset.days),
+          customer_email: customerEmail
         })
       }
     );
@@ -804,8 +846,8 @@ continueButton.addEventListener("click", async () => {
     continueButton.textContent = "ORDER CREATED";
 
     notice.scrollIntoView({
-      behavior:"smooth",
-      block:"nearest"
+      behavior: "smooth",
+      block: "nearest"
     });
 
   } catch (error) {
