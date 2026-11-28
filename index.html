@@ -109,7 +109,7 @@ h1{
   color:#777
 }
 
-/* PLAN CARDS */
+/* PLAN GRID */
 
 .plans{
   display:grid;
@@ -118,19 +118,31 @@ h1{
   align-items:stretch
 }
 
+/* UNIFORM PLAN CARDS */
+
 .plan{
   --accent:#9ca3af;
   --tint:#15171a;
+
   position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+
   text-align:left;
   background:var(--panel);
   border:1px solid #29292d;
   border-radius:13px;
   padding:22px;
-  min-height:190px;
+
+  min-height:245px;
+  height:100%;
+
   color:white;
   cursor:pointer;
+
   transition:border-color .18s,transform .18s,background .18s,box-shadow .18s;
+
   width:100%;
   font:inherit
 }
@@ -154,7 +166,9 @@ h1{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px
+  gap:8px;
+  width:100%;
+  min-height:17px
 }
 
 .plan-name{
@@ -191,7 +205,7 @@ h1{
   font-size:30px;
   font-weight:800;
   letter-spacing:-.05em;
-  margin:18px 0 2px
+  margin:22px 0 2px
 }
 
 .duration small{
@@ -204,19 +218,21 @@ h1{
 .price{
   font-size:19px;
   font-weight:750;
-  margin-top:11px
+  margin-top:12px
 }
 
 .price-note{
   font-size:10px;
   color:#777;
-  margin-top:5px
+  margin-top:6px;
+  min-height:15px;
+  line-height:1.5
 }
 
 .savings{
   display:inline-block;
-  margin-top:11px;
-  padding:5px 8px;
+  margin-top:auto;
+  padding:6px 9px;
   border:1px solid rgba(74,222,128,.25);
   border-radius:5px;
   color:#4ade80;
@@ -225,6 +241,8 @@ h1{
   font-weight:750;
   letter-spacing:.03em
 }
+
+/* PLAN COLORS */
 
 .p1{--accent:#a1a1aa;--tint:#171719}
 .p2{--accent:#38bdf8;--tint:#0b1b22}
@@ -252,15 +270,21 @@ h1{
 .popular-badge{
   display:inline-flex;
   align-items:center;
+  justify-content:center;
   gap:5px;
+
   background:linear-gradient(135deg,#f4d58f,#c9973d);
   color:#171008;
+
   padding:6px 10px;
   border-radius:5px;
+
   font-size:9px;
   font-weight:900;
   letter-spacing:.12em;
-  margin-bottom:13px
+
+  margin-bottom:13px;
+  min-height:25px
 }
 
 /* CHECKOUT */
@@ -274,7 +298,9 @@ h1{
   display:none
 }
 
-.checkout.show{display:block}
+.checkout.show{
+  display:block
+}
 
 .checkout h3{
   margin:0 0 5px;
@@ -323,8 +349,13 @@ h1{
   outline:none
 }
 
-.email-input:focus{border-color:#aaa}
-.email-input::placeholder{color:#666}
+.email-input:focus{
+  border-color:#aaa
+}
+
+.email-input::placeholder{
+  color:#666
+}
 
 .email-help{
   font-size:11px;
@@ -348,7 +379,10 @@ h1{
   margin-top:18px
 }
 
-.paybutton:hover{background:#d9d9d9}
+.paybutton:hover{
+  background:#d9d9d9
+}
+
 .paybutton:disabled{
   opacity:.55;
   cursor:not-allowed
@@ -363,9 +397,13 @@ h1{
   background:#111
 }
 
-.notice.show{display:block}
+.notice.show{
+  display:block
+}
 
-.notice strong{font-size:12px}
+.notice strong{
+  font-size:12px
+}
 
 .notice p{
   color:#aaa;
@@ -393,24 +431,39 @@ footer{
 /* TABLET */
 
 @media(max-width:760px){
-  .plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plans{
+    grid-template-columns:repeat(2,minmax(0,1fr))
+  }
 }
 
 /* MOBILE */
 
 @media(max-width:560px){
-  .hero{padding:58px 4px 38px}
+  .hero{
+    padding:58px 4px 38px
+  }
+
   .plans{
     grid-template-columns:1fr;
     gap:12px
   }
+
   .section-head{
     align-items:start;
     flex-direction:column
   }
-  .plan{min-height:165px}
-  .plan.best-plan{transform:none}
-  .plan.best-plan:hover{transform:translateY(-2px)}
+
+  .plan{
+    min-height:210px
+  }
+
+  .plan.best-plan{
+    transform:none
+  }
+
+  .plan.best-plan:hover{
+    transform:translateY(-2px)
+  }
 }
 </style>
 </head>
@@ -447,6 +500,8 @@ footer{
 
 <div class="plans" id="plans">
 
+<!-- 1 DAY -->
+
 <button type="button" class="plan p1"
   data-days="1"
   data-price="200"
@@ -461,8 +516,10 @@ footer{
   <div class="duration">1 <small>day</small></div>
   <div class="price">₱200</div>
   <div class="price-note">A quick pass to get started</div>
-  <div class="savings">Regular price</div>
+  <div class="savings">REGULAR PRICE</div>
 </button>
+
+<!-- 3 DAYS -->
 
 <button type="button" class="plan p2"
   data-days="3"
@@ -480,6 +537,8 @@ footer{
   <div class="price-note">Regular ₱600 · Save ₱100</div>
   <div class="savings">SAVE 16.7%</div>
 </button>
+
+<!-- 7 DAYS -->
 
 <button type="button" class="plan p3 best-plan"
   data-days="7"
@@ -500,6 +559,8 @@ footer{
   <div class="savings">SAVE 28.6%</div>
 </button>
 
+<!-- 1 MONTH -->
+
 <button type="button" class="plan p4"
   data-days="30"
   data-price="2500"
@@ -516,6 +577,8 @@ footer{
   <div class="price-note">Regular ₱6,000 · Save ₱3,500</div>
   <div class="savings">SAVE 58.3%</div>
 </button>
+
+<!-- 3 MONTHS -->
 
 <button type="button" class="plan p5"
   data-days="90"
