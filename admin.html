@@ -904,6 +904,7 @@ dialog::backdrop{
 
     <section class="section active" id="page-overview">
 
+      <div class="panel"><div class="panel-head"><div><h3>Automatic license cleanup</h3><p>Server schedule: every minute. Session reservations and sending emails defer deletion.</p></div><span class="badge neutral-b">SCHEDULED</span></div><div class="muted">Last dashboard refresh: <span id="lastRefresh">—</span> · Cron health is verified in Supabase, not here.</div></div>
       <div class="section-heading">
         PAYMENT OVERVIEW
       </div>
@@ -946,7 +947,7 @@ dialog::backdrop{
         <div class="stat">
           <div class="stat-label">TOTAL LICENSES</div>
           <div class="stat-value" id="statTotal">—</div>
-          <div class="stat-note">Generated licenses</div>
+          <div class="stat-note">Currently retained licenses</div>
         </div>
 
         <div class="stat">
@@ -964,7 +965,7 @@ dialog::backdrop{
         <div class="stat">
           <div class="stat-label">EXPIRED</div>
           <div class="stat-value" id="statExpired">—</div>
-          <div class="stat-note">Subscription ended</div>
+          <div class="stat-note">Expired records awaiting cleanup</div>
         </div>
 
         <div class="stat">
@@ -1781,6 +1782,15 @@ dialog::backdrop{
 
   }
 
+  function autoDeleted(order){
+    return order.status === "paid" && order.license_key_id === null && Boolean(order.license_deleted_at && order.license_expired_at);
+  }
+
+  function archiveInfo(order){
+    if(!autoDeleted(order)) return "";
+    return `<div style="margin-top:6px"><span class="badge expired-b">EXPIRED — AUTO DELETED</span><div class="email-info">Expired: ${escapeHTML(date(order.license_expired_at))}<br>Deleted: ${escapeHTML(date(order.license_deleted_at))}</div></div>`;
+  }
+
   function emailStatus(order){
 
     if(order.status !== "paid"){
@@ -1903,6 +1913,8 @@ dialog::backdrop{
       disabled ? "disabled" : "";
 
     const id = escapeHTML(order.id);
+
+    if(autoDeleted(order)) return `<span class="muted">Archived · No resend</span>`;
 
     if(order.can_delete === true){
 
@@ -2105,7 +2117,7 @@ dialog::backdrop{
           </td>
 
           <td>
-            ${statusBadge(orderStatus(order))}
+            ${statusBadge(orderStatus(order))}${archiveInfo(order)}
           </td>
 
           <td>
@@ -2274,7 +2286,7 @@ dialog::backdrop{
           </td>
 
           <td>
-            ${statusBadge(orderStatus(order))}
+            ${statusBadge(orderStatus(order))}${archiveInfo(order)}
           </td>
 
           <td>
@@ -2752,6 +2764,14 @@ dialog::backdrop{
 
       licenses = data.licenses;
       orders = data.orders;
+      $("lastRefresh").textContent = date(data.server_time || new Date().toISOString());
+      if(generatedLicenseId && !licenses.some(l => l.id === generatedLicenseId)){
+        generatedLicenseId = null;
+        currentKey = "";
+        $("generatedKey").textContent = "";
+        $("keyBox").classList.add("hidden");
+        clearMessage($("generatorMessage"));
+      }
 
       licenses.sort((a,b) =>
         new Date(b.created_at || 0) -
@@ -2768,7 +2788,7 @@ dialog::backdrop{
       renderStats();
       renderRecent();
 
-      clearMessage($("globalMessage"));
+      if($("globalMessage").classList.contains("error")) clearMessage($("globalMessage"));
 
       return true;
 
@@ -2890,6 +2910,8 @@ dialog::backdrop{
     licenses = [];
     orders = [];
     currentKey = "";
+    generatedLicenseId = null;
+    $("lastRefresh").textContent = "—";
 
     $("generatedKey").textContent = "";
     $("keyBox").classList.add("hidden");
@@ -2946,6 +2968,8 @@ dialog::backdrop{
     licenses = [];
     orders = [];
     currentKey = "";
+    generatedLicenseId = null;
+    $("lastRefresh").textContent = "—";
 
     $("generatedKey").textContent = "";
     $("keyBox").classList.add("hidden");
@@ -3289,7 +3313,7 @@ dialog::backdrop{
 
     }else if(action === "retry_email"){
 
-      if(!order.can_retry_email){
+      if(autoDeleted(order) || !order.can_retry_email){
         return;
       }
 
@@ -3553,7 +3577,7 @@ dialog::backdrop{
 
       if(
         action === "retry_email" &&
-        !order.can_retry_email
+        (autoDeleted(order) || !order.can_retry_email)
       ){
         return;
       }
@@ -4095,7 +4119,7 @@ dialog::backdrop{
 
   setInterval(() => {
     if(!signedInUser || isBusy() || document.hidden || document.querySelector("dialog[open]") || $("page-generator").classList.contains("active")) return;
-    if(!$("globalMessage").classList.contains("hidden")) return;
+    if($("globalMessage").classList.contains("error")) return;
     loadDashboard();
   },15000);
 
