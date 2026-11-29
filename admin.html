@@ -747,6 +747,8 @@ dialog::backdrop{
     grid-template-columns:1fr;
   }
 }
+.session-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.in-use-b{background:#183044;color:#9ed8ff}
 </style>
 </head>
 
@@ -973,6 +975,12 @@ dialog::backdrop{
 
       </div>
 
+      <div class="section-heading">SESSION OVERVIEW</div>
+      <div class="stats session-stats">
+        <div class="stat"><div class="stat-label">CURRENTLY IN USE</div><div class="stat-value" id="statInUse">—</div><div class="stat-note">Reserved sessions</div></div>
+        <div class="stat"><div class="stat-label">AVAILABLE</div><div class="stat-value" id="statAvailable">—</div><div class="stat-note">Active subscriptions without a reservation</div></div>
+      </div>
+      <p class="footer-note">Session status tracks the new launcher only. Forced logout reservations remain in use until timeout. Refreshes every 15 seconds while idle.</p>
       <div class="section-heading">
         PAYMENT & EMAIL DELIVERY
       </div>
@@ -1216,11 +1224,13 @@ dialog::backdrop{
 
           <input
             id="licenseSearch"
-            placeholder="Search license ID or device ID…"
+            placeholder="Search license ID…"
           >
 
           <select id="licenseFilter">
             <option value="all">All statuses</option>
+            <option value="in_use">In use</option>
+            <option value="available">Available</option>
             <option value="active">Active</option>
             <option value="unused">Unused</option>
             <option value="expired">Expired</option>
@@ -1239,7 +1249,7 @@ dialog::backdrop{
                 <th>License ID</th>
                 <th>Plan</th>
                 <th>Status</th>
-                <th>Device ID</th>
+                <th>Session Status</th>
                 <th>Created</th>
                 <th>Activated</th>
                 <th>Expires</th>
@@ -1674,6 +1684,12 @@ dialog::backdrop{
 
   }
 
+  function sessionStatus(license){
+    if(actualStatus(license) !== "active") return "unavailable";
+    const status = license.session_status;
+    return ["in_use","available","unavailable"].includes(status) ? status : "unknown";
+  }
+
   function remaining(value,status){
 
     if(status === "unused"){
@@ -1724,6 +1740,9 @@ dialog::backdrop{
 
     const classes = {
 
+      in_use:"in-use-b",
+      available:"active-b",
+      unavailable:"neutral-b",
       active:"active-b",
       unused:"unused-b",
       expired:"expired-b",
@@ -2136,6 +2155,8 @@ dialog::backdrop{
 
     });
 
+    $("statInUse").textContent = dashboardReady && licenses.every(l => sessionStatus(l) !== "unknown") ? licenses.filter(l => sessionStatus(l) === "in_use").length : "—";
+    $("statAvailable").textContent = dashboardReady && licenses.every(l => sessionStatus(l) !== "unknown") ? licenses.filter(l => sessionStatus(l) === "available").length : "—";
     $("statTotal").textContent = licenses.length;
     $("statActive").textContent = counts.active;
     $("statUnused").textContent = counts.unused;
@@ -2291,14 +2312,9 @@ dialog::backdrop{
 
       const matchesStatus =
         filter === "all" ||
-        status === filter;
+        status === filter || sessionStatus(license) === filter;
 
-      const matchesSearch =
-        !q ||
-        String(license.id)
-          .toLowerCase().includes(q) ||
-        String(license.device_id || "")
-          .toLowerCase().includes(q);
+      const matchesSearch = !q || String(license.id).toLowerCase().includes(q);
 
       return matchesStatus && matchesSearch;
 
@@ -2312,17 +2328,12 @@ dialog::backdrop{
 
         const status = actualStatus(license);
 
-        const device =
-          license.device_id || "Not activated";
-
-        const shortDevice =
-          device.length > 25
-            ? device.slice(0,25) + "…"
-            : device;
+        const session = sessionStatus(license);
 
         const disabled = isBusy() || !dashboardReady ? "disabled" : "";
         const id = escapeHTML(license.id);
         const action = `<div class="action-group">
+          ${session === "in_use" ? `<button class="btn btn-danger btn-small" data-force-logout="${id}" ${disabled}>Force Logout</button>` : ""}
           ${status !== "revoked" ? `<button class="btn btn-danger btn-small" data-revoke="${id}" ${disabled}>Revoke</button>` : ""}
           ${license.can_delete === true ? `<button class="btn btn-danger btn-small" data-delete-license="${id}" ${disabled}>Delete</button>` : `<span class="muted" title="${escapeHTML(license.delete_blocked_reason || "Deletion unavailable")}">${license.is_purchased ? "Protected" : "Delete unavailable"}</span>`}
         </div>`;
@@ -2346,9 +2357,7 @@ dialog::backdrop{
               ${statusBadge(status)}
             </td>
 
-            <td class="mono" title="${escapeHTML(device)}">
-              ${escapeHTML(shortDevice)}
-            </td>
+            <td>${statusBadge(session)}</td>
 
             <td>
               ${escapeHTML(date(license.created_at))}
@@ -2519,10 +2528,10 @@ dialog::backdrop{
         sources[license.source] || "Unknown"
       ],
 
-      [
-        "Device ID",
-        license.device_id || "Not activated"
-      ],
+      ["Session Status",sessionStatus(license).replace(/_/g," ").toUpperCase()],
+      ["Session Started",date(license.session_started_at)],
+      ["Last Heartbeat",date(license.last_heartbeat_at)],
+      ["Session Expires",date(license.session_expires_at)],
 
       ["Created",date(license.created_at)],
 
@@ -2770,6 +2779,7 @@ dialog::backdrop{
       }
 
       dashboardReady = false;
+      renderStats();
 
       showMessage(
         $("globalMessage"),
@@ -4057,6 +4067,37 @@ dialog::backdrop{
   /* ========================================
      SESSION MANAGEMENT
   ======================================== */
+
+  $("licenseRows").addEventListener("click", async event => {
+    const btn = event.target.closest("[data-force-logout]");
+    if(!btn || btn.disabled || !signedInUser || !dashboardReady || isBusy()) return;
+    const license = licenses.find(l => l.id === btn.dataset.forceLogout);
+    if(!license || sessionStatus(license) !== "in_use") return;
+    if(!window.confirm("Force logout this license? This invalidates the current session and may close the customer's application with unsaved work. The subscription continues and the reservation remains until timeout.")) return;
+    const version = sessionVersion;
+    revokeBusy = true;
+    updateControls();
+    try {
+      const data = await callAdmin("force_logout", {license_id:license.id, confirm_logout:true});
+      if(version !== sessionVersion) return;
+      if(data.success !== true || data.license_id !== license.id) throw new Error("Logout was not confirmed.");
+      const refreshed = await loadDashboard();
+      if(version !== sessionVersion) return;
+      showMessage($("globalMessage"), (data.message || "Session invalidated.") + " Reservation expires: " + date(data.session_expires_at) + (refreshed ? "" : " Refresh manually."), refreshed ? "success" : "warning");
+    } catch(err){
+      if(version !== sessionVersion) return;
+      await loadDashboard();
+      if(version === sessionVersion) showMessage($("globalMessage"), err.message || "Could not invalidate session.");
+    } finally {
+      if(version === sessionVersion){revokeBusy = false; updateControls();}
+    }
+  });
+
+  setInterval(() => {
+    if(!signedInUser || isBusy() || document.hidden || document.querySelector("dialog[open]") || $("page-generator").classList.contains("active")) return;
+    if(!$("globalMessage").classList.contains("hidden")) return;
+    loadDashboard();
+  },15000);
 
   db.auth.onAuthStateChange(
     (event,session) => {
